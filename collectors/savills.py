@@ -290,13 +290,13 @@ def _detail(href, auction, source_commercial=False):
 
 
 def collect():
-    auction = _discover_next_auction()
-    if not auction:
-        return SourceResult(SOURCE, [], "Upcoming auction catalogue unavailable", complete=False)
     try:
+        auction = _discover_next_auction()
+        if not auction:
+            return SourceResult(SOURCE, "CATALOGUE PENDING", [], "Upcoming auction catalogue unavailable")
         feed, targets = _discover_commercial_feed(auction)
         if not feed:
-            return SourceResult(SOURCE, [], "Commercial section unavailable", complete=False)
+            return SourceResult(SOURCE, "FAILED", [], "Commercial section unavailable")
         rows = []
         failed = []
         for href in targets:
@@ -304,12 +304,11 @@ def collect():
                 lot = _detail(href, auction, source_commercial=True)
                 if lot:
                     rows.append(lot)
-            except Exception as e:
-                failed.append(f"{href}: {type(e).__name__}: {e}")
-        complete = not failed and len(rows) == len(targets)
-        note = f"catalogue {auction['start'].isoformat()} to {auction['end'].isoformat()} commercial {len(rows)}/{len(targets)}"
-        if failed:
-            note += f"; {len(failed)} detail failures"
-        return SourceResult(SOURCE, rows, note, complete=complete)
-    except Exception as e:
-        return SourceResult(SOURCE, [], f"Catalogue fetch failed: {type(e).__name__}: {e}", complete=False)
+            except Exception as exc:
+                failed.append(f"{href}: {type(exc).__name__}: {exc}")
+        note = f"catalogue {auction['start']} to {auction['end']} commercial {len(rows)}/{len(targets)}; {len(failed)} detail failures"
+        status = "LIVE" if rows and len(rows) == len(targets) else "DEGRADED" if rows else "FAILED"
+        # Discovery currently checks one feed; never assert completeness across the whole sale.
+        return SourceResult(SOURCE, status, rows, note, discovered_count=len(targets), authoritative_snapshot=False)
+    except Exception as exc:
+        return SourceResult(SOURCE, "FAILED", [], f"Catalogue fetch failed: {type(exc).__name__}: {exc}")
