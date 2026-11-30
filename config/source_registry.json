@@ -1,0 +1,1557 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "brand": "Auction House Birmingham & Black Country",
+      "source": "Auction House Birmingham & Black Country",
+      "canonical_network": "Auction House UK",
+      "parent_family": "Auction House UK",
+      "region_slug": "birmingham",
+      "regional_labels": [
+        "Birmingham"
+      ],
+      "source_url": "https://www.auctionhouse.co.uk/birmingham",
+      "collector": "collectors.auction_house_regions_resilient",
+      "shared_feed": null,
+      "relationship_evidence": "https://www.auctionhouse.co.uk/",
+      "verified_on": "2026-10-05"
+    },
+    {
+      "brand": "Auction House Chesterfield & North Derbyshire",
+      "source": "Auction House Chesterfield & North Derbyshire",
+      "canonical_network": "Auction House UK",
+      "parent_family": "Auction House UK",
+      "region_slug": "chesterfieldandnorthderbyshire",
+      "regional_labels": [
+        "Chesterfield",
+        "North Derbyshire"
+      ],
+      "source_url": "https://www.auctionhouse.co.uk/chesterfieldandnorthderbyshire",
+      "collector": "collectors.auction_house_regions_resilient",
+      "shared_feed": null,
+      "relationship_evidence": "https://www.auctionhouse.co.uk/",
+      "verified_on": "2026-10-05"
+    },
+    {
+      "brand": "Auction House Coventry & Warwickshire",
+      "source": "Auction House Coventry & Warwickshire",
+      "canonical_network": "Auction House UK",
+      "parent_family": "Auction House UK",
+      "region_slug": "coventryandwarwickshire",
+      "regional_labels": [
+        "Coventry",
+        "Warwickshire"
+      ],
+      "source_url": "https://www.auctionhouse.co.uk/coventryandwarwickshire",
+      "collector": "collectors.auction_house_regions_resilient",
+      "shared_feed": null,
+      "relationship_evidence": "https://www.auctionhouse.co.uk/",
+      "verified_on": "2026-10-05"
+    },
+    {
+      "brand": "Auction House Cumbria",
+      "source": "Auction House Cumbria",
+      "canonical_network": "Auction House UK",
+      "parent_family": "Auction House UK",
+      "region_slug": "cumbria",
+      "regional_labels": [
+        "Cumbria"
+      ],
+      "source_url": "https://www.auctionhouse.co.uk/cumbria",
+      "collector": "collectors.auction_house_regions_resilient",
+      "shared_feed": null,
+      "relationship_evidence": "https://www.auctionhouse.co.uk/",
+      "verified_on": "2026-10-05"
+    },
+    {
+      "brand": "Auction House East Anglia",
+      "source": "Auction House East Anglia",
+      "canonical_network": "Auction House UK",
+      "parent_family": "Auction House UK",
+      "region_slug": "eastanglia",
+      "regional_labels": [
+        "East Anglia"
+      ],
+      "source_url": "https://www.auctionhouse.co.uk/eastanglia",
+      "collector": "collectors.auction_house_regions_resilient",
+      "shared_feed": null,
+      "relationship_evidence": "https://www.auctionhouse.co.uk/",
+      "verified_on": "2026-10-05"
+    },
+    {
+      "brand": "Auction House Essex",
+      "source": "Auction House East Anglia",
+      "canonical_network": "Auction House UK",
+      "parent_family": "Auction House UK",
+      "region_slug": "essex",
+      "regional_labels": [
+        "Essex"
+      ],
+      "source_url": "https://www.auctionhouse.co.uk/essex",
+      "collector": "collectors.auction_house_regions_resilient",
+      "shared_feed": "eastanglia",
+      "relationship_evidence": "https://www.auctionhouse.co.uk/",
+      "verified_on": "2026-10-05"
+    },
+    {
+      "brand": "Auction House Hull & East Yorkshire",
+      "source": "Auction House Hull & East Yorkshire",
+      "canonical_network": "Auction House UK",
+      "parent_family": "Auction House UK",
+      "region_slug": "hullandeastyorkshire",
+      "regional_labels": [
+        "Hull & East Yorkshire"
+      ],
+      "source_url": "https://www.auctionhouse.co.uk/hullandeastyorkshire",
+      "collector": "collectors.auction_house_regions_resilient",
+      "shared_feed": null,
+      "relationship_evidence": "https://www.auctionhouse.co.uk/",
+      "verified_on": "2026-10-05"
+    },
+    {
+      "brand": "Auction House Kent",
+      "source": "Auction House Kent",
+      "canonical_network": "Auction House UK",
+      "parent_family": "Auction House UK",
+      "region_slug": "kent",
+      "regional_labels": [
+        "Kent"
+      ],
+      "source_url": "https://www.auctionhouse.co.uk/kent",
+      "collector": "collectors.auction_house_regions_resilient",
+      "shared_feed": null,
+      "relationship_evidence": "https://www.auctionhouse.co.uk/",
+      "verified_on": "2026-10-05"
+    },
+    {
+      "brand": "Auction House Leicestershire",
+      "source": "Auction House Leicestershire",
+      "canonical_network": "Auction House UK",
+      "parent_family": "Auction House UK",
+      "region_slug": "leicestershire",
+      "regional_labels": [
+        "Leicestershire"
+      ],
+      "source_url": "https://www.auctionhouse.co.uk/leicestershire",
+      "collector": "collectors.auction_house_regions_resilient",
+      "shared_feed": null,
+      "relationship_evidence": "https://www.auctionhouse.co.uk/",
+      "verified_on": "2026-10-05"
+    },
+    {
+      "brand": "Auction House Lincolnshire, North Notts & South Yorks",
+      "source": "Auction House Lincolnshire, North Notts & South Yorks",
+      "canonical_network": "Auction House UK",
+      "parent_family": "Auction House UK",
+      "region_slug": "lincolnshire",
+      "regional_labels": [
+        "Lincolnshire"
+      ],
+      "source_url": "https://www.auctionhouse.co.uk/lincolnshire",
+      "collector": "collectors.auction_house_regions_resilient",
+      "shared_feed": null,
+      "relationship_evidence": "https://www.auctionhouse.co.uk/",
+      "verified_on": "2026-10-05"
+    },
+    {
+      "brand": "Auction House London",
+      "source": "Auction House London",
+      "canonical_network": "Auction House UK",
+      "parent_family": "Auction House UK",
+      "region_slug": "london",
+      "regional_labels": [
+        "London"
+      ],
+      "source_url": "https://www.auctionhouse.co.uk/london",
+      "collector": "collectors.auction_house_london_resilient",
+      "shared_feed": null,
+      "relationship_evidence": "https://www.auctionhouse.co.uk/",
+      "verified_on": "2026-10-05"
+    },
+    {
+      "brand": "Auction House Manchester",
+      "source": "Auction House Manchester",
+      "canonical_network": "Auction House UK",
+      "parent_family": "Auction House UK",
+      "region_slug": "manchester",
+      "regional_labels": [
+        "Manchester"
+      ],
+      "source_url": "https://www.auctionhouse.co.uk/manchester",
+      "collector": "collectors.auction_house_regions_resilient",
+      "shared_feed": null,
+      "relationship_evidence": "https://www.auctionhouse.co.uk/",
+      "verified_on": "2026-10-05"
+    },
+    {
+      "brand": "Auction House Midlands",
+      "source": "Auction House Midlands",
+      "canonical_network": "Auction House UK",
+      "parent_family": "Auction House UK",
+      "region_slug": "midlands",
+      "regional_labels": [
+        "Midlands"
+      ],
+      "source_url": "https://www.auctionhouse.co.uk/midlands",
+      "collector": "collectors.auction_house_regions_resilient",
+      "shared_feed": null,
+      "relationship_evidence": "https://www.auctionhouse.co.uk/",
+      "verified_on": "2026-10-05"
+    },
+    {
+      "brand": "Auction House National Online",
+      "source": "Auction House National Online",
+      "canonical_network": "Auction House UK",
+      "parent_family": "Auction House UK",
+      "region_slug": "national",
+      "regional_labels": [
+        "National weekly auction"
+      ],
+      "source_url": "https://www.auctionhouse.co.uk/national",
+      "collector": "collectors.auction_house_regions_resilient",
+      "shared_feed": null,
+      "relationship_evidence": "https://www.auctionhouse.co.uk/",
+      "verified_on": "2026-10-05"
+    },
+    {
+      "brand": "Auction House Northants, Beds & Bucks",
+      "source": "Auction House Northants, Beds & Bucks",
+      "canonical_network": "Auction House UK",
+      "parent_family": "Auction House UK",
+      "region_slug": "northantsbedsandbucks",
+      "regional_labels": [
+        "Bedfordshire",
+        "Buckinghamshire",
+        "Hertfordshire",
+        "Northamptonshire"
+      ],
+      "source_url": "https://www.auctionhouse.co.uk/northantsbedsandbucks",
+      "collector": "collectors.auction_house_regions_resilient",
+      "shared_feed": null,
+      "relationship_evidence": "https://www.auctionhouse.co.uk/",
+      "verified_on": "2026-10-05"
+    },
+    {
+      "brand": "Auction House North East",
+      "source": "Auction House North East",
+      "canonical_network": "Auction House UK",
+      "parent_family": "Auction House UK",
+      "region_slug": "northeast",
+      "regional_labels": [
+        "North East"
+      ],
+      "source_url": "https://www.auctionhouse.co.uk/northeast",
+      "collector": "collectors.auction_house_regions_resilient",
+      "shared_feed": null,
+      "relationship_evidence": "https://www.auctionhouse.co.uk/",
+      "verified_on": "2026-10-05"
+    },
+    {
+      "brand": "Auction House Northern Ireland",
+      "source": "Auction House Northern Ireland",
+      "canonical_network": "Auction House UK",
+      "parent_family": "Auction House UK",
+      "region_slug": "northernireland",
+      "regional_labels": [
+        "Northern Ireland"
+      ],
+      "source_url": "https://www.auctionhouse.co.uk/northernireland",
+      "collector": "collectors.auction_house_regions_resilient",
+      "shared_feed": null,
+      "relationship_evidence": "https://www.auctionhouse.co.uk/",
+      "verified_on": "2026-10-05"
+    },
+    {
+      "brand": "Auction House North West",
+      "source": "Auction House North West",
+      "canonical_network": "Auction House UK",
+      "parent_family": "Auction House UK",
+      "region_slug": "northwest",
+      "regional_labels": [
+        "Lancashire",
+        "Merseyside",
+        "North West"
+      ],
+      "source_url": "https://www.auctionhouse.co.uk/northwest",
+      "collector": "collectors.auction_house_regions_resilient",
+      "shared_feed": null,
+      "relationship_evidence": "https://www.auctionhouse.co.uk/",
+      "verified_on": "2026-10-05"
+    },
+    {
+      "brand": "Auction House Nottinghamshire & Derby",
+      "source": "Auction House Midlands",
+      "canonical_network": "Auction House UK",
+      "parent_family": "Auction House UK",
+      "region_slug": "nottsandderby",
+      "regional_labels": [
+        "Derbyshire",
+        "Nottinghamshire"
+      ],
+      "source_url": "https://www.auctionhouse.co.uk/nottsandderby",
+      "collector": "collectors.auction_house_regions_resilient",
+      "shared_feed": "midlands",
+      "relationship_evidence": "https://www.auctionhouse.co.uk/",
+      "verified_on": "2026-10-05"
+    },
+    {
+      "brand": "Auction House Oxfordshire",
+      "source": "Auction House Oxfordshire",
+      "canonical_network": "Auction House UK",
+      "parent_family": "Auction House UK",
+      "region_slug": "oxfordshire",
+      "regional_labels": [
+        "Oxfordshire"
+      ],
+      "source_url": "https://www.auctionhouse.co.uk/oxfordshire",
+      "collector": "collectors.auction_house_regions_resilient",
+      "shared_feed": null,
+      "relationship_evidence": "https://www.auctionhouse.co.uk/",
+      "verified_on": "2026-10-05"
+    },
+    {
+      "brand": "Auction House Scotland",
+      "source": "Auction House Scotland",
+      "canonical_network": "Auction House UK",
+      "parent_family": "Auction House UK",
+      "region_slug": "scotland",
+      "regional_labels": [
+        "Scotland"
+      ],
+      "source_url": "https://www.auctionhouse.co.uk/scotland",
+      "collector": "collectors.auction_house_regions_resilient",
+      "shared_feed": null,
+      "relationship_evidence": "https://www.auctionhouse.co.uk/",
+      "verified_on": "2026-10-05"
+    },
+    {
+      "brand": "Auction House South West",
+      "source": "Auction House South West",
+      "canonical_network": "Auction House UK",
+      "parent_family": "Auction House UK",
+      "region_slug": "southwest",
+      "regional_labels": [
+        "Bristol",
+        "Cornwall",
+        "Devon",
+        "Somerset",
+        "South West"
+      ],
+      "source_url": "https://www.auctionhouse.co.uk/southwest",
+      "collector": "collectors.auction_house_regions_resilient",
+      "shared_feed": null,
+      "relationship_evidence": "https://www.auctionhouse.co.uk/",
+      "verified_on": "2026-10-05"
+    },
+    {
+      "brand": "Auction House South Yorkshire",
+      "source": "Auction House South Yorkshire",
+      "canonical_network": "Auction House UK",
+      "parent_family": "Auction House UK",
+      "region_slug": "southyorkshire",
+      "regional_labels": [
+        "South Yorkshire"
+      ],
+      "source_url": "https://www.auctionhouse.co.uk/southyorkshire",
+      "collector": "collectors.auction_house_regions_resilient",
+      "shared_feed": null,
+      "relationship_evidence": "https://www.auctionhouse.co.uk/",
+      "verified_on": "2026-10-05"
+    },
+    {
+      "brand": "Auction House Cheshire, Staffordshire & Shropshire",
+      "source": "Auction House Midlands",
+      "canonical_network": "Auction House UK",
+      "parent_family": "Auction House UK",
+      "region_slug": "staffordshire",
+      "regional_labels": [
+        "Cheshire",
+        "Shropshire",
+        "Staffordshire"
+      ],
+      "source_url": "https://www.auctionhouse.co.uk/staffordshire",
+      "collector": "collectors.auction_house_regions_resilient",
+      "shared_feed": "midlands",
+      "relationship_evidence": "https://www.auctionhouse.co.uk/",
+      "verified_on": "2026-10-05"
+    },
+    {
+      "brand": "Auction House Sussex & Hampshire",
+      "source": "Auction House Sussex & Hampshire",
+      "canonical_network": "Auction House UK",
+      "parent_family": "Auction House UK",
+      "region_slug": "sussexandhampshire",
+      "regional_labels": [
+        "Sussex & Hampshire"
+      ],
+      "source_url": "https://www.auctionhouse.co.uk/sussexandhampshire",
+      "collector": "collectors.auction_house_regions_resilient",
+      "shared_feed": null,
+      "relationship_evidence": "https://www.auctionhouse.co.uk/",
+      "verified_on": "2026-10-05"
+    },
+    {
+      "brand": "Auction House North Yorkshire & Tees Valley",
+      "source": "Auction House North Yorkshire & Tees Valley",
+      "canonical_network": "Auction House UK",
+      "parent_family": "Auction House UK",
+      "region_slug": "teesvalley",
+      "regional_labels": [
+        "North Yorkshire",
+        "Tees Valley"
+      ],
+      "source_url": "https://www.auctionhouse.co.uk/teesvalley",
+      "collector": "collectors.auction_house_regions_resilient",
+      "shared_feed": null,
+      "relationship_evidence": "https://www.auctionhouse.co.uk/",
+      "verified_on": "2026-10-05"
+    },
+    {
+      "brand": "Auction House Wales",
+      "source": "Auction House Wales",
+      "canonical_network": "Auction House UK",
+      "parent_family": "Auction House UK",
+      "region_slug": "wales",
+      "regional_labels": [
+        "North Wales",
+        "South Wales",
+        "Wales"
+      ],
+      "source_url": "https://www.auctionhouse.co.uk/wales",
+      "collector": "collectors.auction_house_regions_resilient",
+      "shared_feed": null,
+      "relationship_evidence": "https://www.auctionhouse.co.uk/",
+      "verified_on": "2026-10-05"
+    },
+    {
+      "brand": "Auction House West Yorkshire",
+      "source": "Auction House West Yorkshire",
+      "canonical_network": "Auction House UK",
+      "parent_family": "Auction House UK",
+      "region_slug": "westyorkshire",
+      "regional_labels": [
+        "West Yorkshire"
+      ],
+      "source_url": "https://www.auctionhouse.co.uk/westyorkshire",
+      "collector": "collectors.auction_house_regions_resilient",
+      "shared_feed": null,
+      "relationship_evidence": "https://www.auctionhouse.co.uk/",
+      "verified_on": "2026-10-05"
+    },
+    {
+      "brand": "Pugh / BTG Eddisons",
+      "source": "Pugh / BTG Eddisons",
+      "canonical_network": "BTG Eddisons Property Auctions",
+      "parent_family": "BTG Eddisons",
+      "source_url": "https://www.pugh-auctions.com/property-search",
+      "relationship_evidence": "https://www.eddisons.com/agency-and-auctions/property-auctions",
+      "inventory_equivalence_verified": false,
+      "assessment": "Corporate grouping is not proof that every legacy catalogue lot is ingested; unique-inventory reconciliation outstanding."
+    },
+    {
+      "brand": "SDL Property Auctions",
+      "source": "Pugh / BTG Eddisons",
+      "canonical_network": "BTG Eddisons Property Auctions",
+      "parent_family": "BTG Eddisons",
+      "source_url": null,
+      "relationship_evidence": "https://www.eddisons.com/agency-and-auctions/property-auctions",
+      "inventory_equivalence_verified": false,
+      "assessment": "Corporate grouping is not proof that every legacy catalogue lot is ingested; unique-inventory reconciliation outstanding."
+    },
+    {
+      "brand": "Mark Jenkinson",
+      "source": "Pugh / BTG Eddisons",
+      "canonical_network": "BTG Eddisons Property Auctions",
+      "parent_family": "BTG Eddisons",
+      "source_url": null,
+      "relationship_evidence": "https://www.eddisons.com/agency-and-auctions/property-auctions",
+      "inventory_equivalence_verified": false,
+      "assessment": "Corporate grouping is not proof that every legacy catalogue lot is ingested; unique-inventory reconciliation outstanding."
+    },
+    {
+      "brand": "Network Auctions",
+      "source": "Pugh / BTG Eddisons",
+      "canonical_network": "BTG Eddisons Property Auctions",
+      "parent_family": null,
+      "source_url": null,
+      "relationship_evidence": "https://www.btgeddisonspropertyauctions.com/our-acquisitions/network-auctions",
+      "inventory_equivalence_verified": false,
+      "assessment": "Corporate grouping is not proof that every legacy catalogue lot is ingested; unique-inventory reconciliation outstanding.",
+      "verified_on": "2026-10-22"
+    },
+    {
+      "brand": "Allsop Residential",
+      "source": "Allsop",
+      "source_url": "https://www.allsop.co.uk/auctions",
+      "relationship_evidence": "https://www.allsop.co.uk/auctions",
+      "inventory_equivalence_verified": false,
+      "assessment": "directory trading name maps to the retained Allsop residential catalogue corpus",
+      "verified_on": "2026-10-25"
+    },
+    {
+      "brand": "Bagshaws Residential",
+      "source": "Bagshaws",
+      "source_url": "https://www.bagshaws.com/bagshaws-property/auctions-archive/",
+      "relationship_evidence": "https://www.bagshaws.com/bagshaws-property/auctions-archive/",
+      "inventory_equivalence_verified": false,
+      "assessment": "directory trading name maps to the same first-party Bagshaws property archive",
+      "verified_on": "2026-10-25"
+    },
+    {
+      "brand": "Barnard Marcus",
+      "source": "Barnard Marcus Auctions",
+      "source_url": "https://www.barnardmarcusauctions.co.uk/",
+      "relationship_evidence": "https://www.barnardmarcusauctions.co.uk/",
+      "inventory_equivalence_verified": false,
+      "assessment": "short directory label maps to the first-party Barnard Marcus Auctions operator",
+      "verified_on": "2026-10-25"
+    },
+    {
+      "brand": "Brown & Co",
+      "source": "Brown&Co",
+      "source_url": "https://www.brown-co.com/auctions/property-land/results",
+      "relationship_evidence": "https://www.brown-co.com/auctions/property-land/results",
+      "inventory_equivalence_verified": false,
+      "assessment": "spacing variant maps to the same first-party Brown&Co results source",
+      "verified_on": "2026-10-25"
+    },
+    {
+      "brand": "Dedman Gray Auctions",
+      "source": "Dedman Gray",
+      "source_url": "https://www.dedmangray.co.uk/auction/?q=1&tid=119",
+      "relationship_evidence": "https://www.dedmangray.co.uk/auction/?q=1&tid=119",
+      "inventory_equivalence_verified": false,
+      "assessment": "directory trading name maps to the retained Dedman Gray auction archive",
+      "verified_on": "2026-10-25"
+    },
+    {
+      "brand": "Edward Mellor Auctions",
+      "source": "Edward Mellor",
+      "source_url": "https://edwardmellor.co.uk/auctions/catalogue-and-results-archive/",
+      "relationship_evidence": "https://edwardmellor.co.uk/auctions/catalogue-and-results-archive/",
+      "inventory_equivalence_verified": false,
+      "assessment": "directory trading name maps to the retained Edward Mellor archive",
+      "verified_on": "2026-10-25"
+    },
+    {
+      "brand": "Goldings",
+      "source": "Goldings Auctions",
+      "source_url": "https://www.goldingsauctions.co.uk/auctions/auction-results/",
+      "relationship_evidence": "https://www.goldingsauctions.co.uk/auctions/auction-results/",
+      "inventory_equivalence_verified": false,
+      "assessment": "short directory label maps to the first-party Goldings Auctions archive",
+      "verified_on": "2026-10-25"
+    },
+    {
+      "brand": "Pattinson Property Auctions",
+      "source": "Pattinson Auctions",
+      "source_url": "https://www.pattinson.co.uk/auction",
+      "relationship_evidence": "https://www.pattinson.co.uk/auction",
+      "inventory_equivalence_verified": false,
+      "assessment": "directory trading name maps to the retained Pattinson auction source",
+      "verified_on": "2026-10-25"
+    },
+    {
+      "brand": "Sharpes Property Auctions",
+      "source": "Sharpes Auctions",
+      "source_url": "https://www.sharpesauctions.co.uk/",
+      "relationship_evidence": "https://www.sharpesauctions.co.uk/",
+      "inventory_equivalence_verified": false,
+      "assessment": "directory trading name maps to the retained Sharpes auction source",
+      "verified_on": "2026-10-25"
+    },
+    {
+      "brand": "Sutton Kersh Auctions",
+      "source": "Sutton Kersh",
+      "source_url": "https://www.suttonkersh.co.uk/auctions-property/auction-results/",
+      "relationship_evidence": "https://www.suttonkersh.co.uk/auctions-property/auction-results/",
+      "inventory_equivalence_verified": false,
+      "assessment": "directory trading name maps to the retained Sutton Kersh archive",
+      "verified_on": "2026-10-25"
+    },
+    {
+      "brand": "Pughs",
+      "source": "Pugh Auctioneers",
+      "source_url": "https://www.pugh-auctions.com/",
+      "relationship_evidence": "https://www.pugh-auctions.com/auction-diary",
+      "inventory_equivalence_verified": false,
+      "assessment": "directory pluralisation maps to the retained first-party Pugh auction brand; legacy catalogue completeness remains separately unreconciled",
+      "verified_on": "2026-10-25"
+    },
+    {
+      "brand": "Symonds & Sampson LLP",
+      "source": "Symonds & Sampson",
+      "source_url": "https://www.symondsandsampson.co.uk/property-auctions",
+      "relationship_evidence": "https://www.symondsandsampson.co.uk/property-auctions/past-results",
+      "inventory_equivalence_verified": false,
+      "assessment": "directory legal-name suffix maps to the same first-party Symonds & Sampson property-auction archive",
+      "verified_on": "2026-10-25"
+    },
+    {
+      "brand": "BTG Eddisons Property Auctions",
+      "source": "BTG Eddisons",
+      "source_url": "https://www.eddisons.com/agency-and-auctions/property-auctions",
+      "relationship_evidence": "https://www.eddisons.com/agency-and-auctions/property-auctions",
+      "inventory_equivalence_verified": false,
+      "assessment": "directory service name maps to the retained BTG Eddisons corpus label; Pugh, SDL and Mark Jenkinson histories remain separately attributed",
+      "verified_on": "2026-10-25"
+    },
+    {
+      "brand": "Clive Emson Land and Property Auctioneers",
+      "source": "Clive Emson",
+      "source_url": "https://www.cliveemson.co.uk/",
+      "relationship_evidence": "https://www.cliveemson.co.uk/about-us/",
+      "inventory_equivalence_verified": false,
+      "assessment": "directory long-form trading name maps to the retained Clive Emson auction corpus",
+      "verified_on": "2026-10-25"
+    },
+    {
+      "brand": "Lambert Smith Hampton (National)",
+      "source": "LSH Auctions",
+      "source_url": "https://propertyauctions.lsh.co.uk/",
+      "relationship_evidence": "https://propertyauctions.lsh.co.uk/about",
+      "inventory_equivalence_verified": false,
+      "assessment": "directory legal name maps to the first-party LSH Property Auctions platform powered by Lambert Smith Hampton",
+      "verified_on": "2026-10-25"
+    },
+    {
+      "brand": "Bagshaws Ashbourne",
+      "source": "Bagshaws",
+      "source_url": "https://www.bagshaws.com/bagshaws-property/auctions/",
+      "relationship_evidence": "https://www.bagshaws.com/bagshaws-property/auctions/",
+      "inventory_equivalence_verified": false,
+      "assessment": "directory office/branch label maps to the shared first-party Bagshaws land and property auction archive; branch-specific completeness is unverified",
+      "verified_on": "2026-10-25"
+    },
+    {
+      "brand": "Bagshaws Bakewell",
+      "source": "Bagshaws",
+      "source_url": "https://www.bagshaws.com/bagshaws-property/auctions-archive/",
+      "relationship_evidence": "https://www.bagshaws.com/bagshaws-property/auctions-archive/",
+      "inventory_equivalence_verified": false,
+      "assessment": "directory office/venue label maps to the shared first-party Bagshaws land and property auction archive; branch-specific completeness is unverified",
+      "verified_on": "2026-10-25"
+    },
+    {
+      "brand": "Bagshaws Uttoxeter",
+      "source": "Bagshaws",
+      "source_url": "https://www.bagshaws.com/bagshaws-property/auctions-archive/",
+      "relationship_evidence": "https://www.bagshaws.com/bagshaws-property/auctions-archive/",
+      "inventory_equivalence_verified": false,
+      "assessment": "directory office/venue label maps to the shared first-party Bagshaws land and property auction archive; branch-specific completeness is unverified",
+      "verified_on": "2026-10-25"
+    },
+    {
+      "brand": "Purplebricks",
+      "source": "Purplebricks Online Auctions",
+      "source_url": "https://purplebricks.gotoproperties.co.uk/search",
+      "relationship_evidence": "https://www.purplebricks.co.uk/online-auctions",
+      "inventory_equivalence_verified": false,
+      "assessment": "Purplebricks is the branded channel for the GOTO-operated retained grid; the label maps to one corpus source and does not establish full historical inventory equivalence",
+      "verified_on": "2026-10-27"
+    },
+    {
+      "brand": "GOTO Group",
+      "source": "Purplebricks Online Auctions",
+      "source_url": "https://purplebricks.gotoproperties.co.uk/search",
+      "relationship_evidence": "https://purplebricks.gotoproperties.co.uk/terms",
+      "inventory_equivalence_verified": false,
+      "assessment": "Genle Limited trading as GOTO Group operates the Purplebricks auction platform; the operator and branded channel are not counted as separate auctioneers",
+      "verified_on": "2026-10-27"
+    },
+    {
+      "brand": "Kivells Auctions",
+      "source": "Kivells",
+      "canonical_network": null,
+      "parent_family": "Kivells",
+      "region_slug": null,
+      "regional_labels": [
+        "Kivells Auctions"
+      ],
+      "source_url": "https://www.kivells.com/property-auctions",
+      "collector": "scripts.harvest_kivells_results",
+      "shared_feed": null,
+      "relationship_evidence": "https://www.kivells.com/property-auctions",
+      "verified_on": "2026-11-11"
+    },
+    {
+      "brand": "Bradleys Estate Agents",
+      "source": "Bradleys Estate Agents",
+      "canonical_network": null,
+      "parent_family": "Bradleys Estate Agents Ltd",
+      "region_slug": null,
+      "regional_labels": [
+        "Bradleys Online Auctions",
+        "Bradleys Estate Agents"
+      ],
+      "source_url": "https://app.bambooproptech.com/",
+      "collector": "scripts.harvest_bamboo_shared_platform",
+      "shared_feed": "bamboo:bradleys",
+      "relationship_evidence": "https://www.bradleys-estate-agents.co.uk/about-us/",
+      "inventory_equivalence_verified": false,
+      "assessment": "BRADLEYS ESTATE AGENTS LTD. (company 03682747) is one operator; office, branch and online-auction labels are attribution within that lineage and are not counted as separate auctioneers. The surviving shared-platform inventory is reconciled, but deleted listings and earlier platforms remain unverified.",
+      "verified_on": "2026-11-14"
+    },
+    {
+      "brand": "Fisher German",
+      "source": "Fisher German",
+      "canonical_network": null,
+      "parent_family": "Fisher German LLP",
+      "region_slug": null,
+      "regional_labels": [
+        "Fisher German",
+        "Fisher German Online Auctions"
+      ],
+      "source_url": "https://app.bambooproptech.com/",
+      "collector": "scripts.harvest_bamboo_shared_platform",
+      "shared_feed": "bamboo:fishergerman",
+      "relationship_evidence": "https://www.fishergerman.co.uk/privacy-notice",
+      "inventory_equivalence_verified": false,
+      "assessment": "FISHER GERMAN LLP (company OC317554) is one operator; offices, merged practices and online-auction labels are attribution within that lineage and are not counted as separate auctioneers. The surviving shared-platform inventory is reconciled, but deleted listings and earlier platforms remain unverified.",
+      "verified_on": "2026-11-14"
+    },
+    {
+      "brand": "Williams & Goodwin The Property People",
+      "source": "Williams & Goodwin The Property People",
+      "canonical_network": null,
+      "parent_family": "Williams & Goodwin, The Property People Limited",
+      "region_slug": null,
+      "regional_labels": [
+        "Williams & Goodwin",
+        "The Property People",
+        "All Wales Auction"
+      ],
+      "source_url": "https://app.bambooproptech.com/",
+      "collector": "scripts.harvest_bamboo_shared_platform",
+      "shared_feed": "bamboo:thepropertypeople",
+      "relationship_evidence": "https://www.allwalesauction.com/about-us.html",
+      "inventory_equivalence_verified": false,
+      "assessment": "WILLIAMS & GOODWIN, THE PROPERTY PEOPLE LIMITED (company 04534881) is the canonical operator. Williams & Goodwin, The Property People and All Wales Auction are reconciled labels within that lineage and are not counted as separate auctioneers. The surviving shared-platform inventory is reconciled, but deleted listings, partner-agent lots and earlier platforms remain unverified.",
+      "verified_on": "2026-11-14"
+    },
+    {
+      "brand": "Rocket Auctions",
+      "source": "Rocket Auctions",
+      "canonical_network": null,
+      "parent_family": "Rocket Auctions Ltd",
+      "region_slug": null,
+      "regional_labels": [
+        "Rocket Auctions"
+      ],
+      "source_url": "https://app.bambooproptech.com/",
+      "collector": "scripts.harvest_bamboo_shared_platform",
+      "shared_feed": "bamboo:rocketauctions",
+      "relationship_evidence": "https://rocketauctions.co.uk/about-us/",
+      "inventory_equivalence_verified": false,
+      "assessment": "ROCKET AUCTIONS LTD (company 14433901) is the canonical operator. Bamboo Proptech is the shared-platform service and partner estate-agent branches remain their own operators, not Rocket Auction branches. The 35 separately labelled myauction rows are not folded into Rocket pending exact historical operator evidence. The surviving shared-platform inventory is reconciled, but deleted listings and earlier systems remain unverified.",
+      "verified_on": "2026-11-15"
+    },
+    {
+      "brand": "Andrews",
+      "source": "Andrews",
+      "canonical_network": null,
+      "parent_family": "Andrews & Partners Limited",
+      "region_slug": null,
+      "regional_labels": [
+        "Andrews",
+        "Andrews Estate Agents",
+        "Andrews Property Group"
+      ],
+      "source_url": "https://app.bambooproptech.com/",
+      "collector": "scripts.harvest_bamboo_shared_platform",
+      "shared_feed": "bamboo:andrews",
+      "relationship_evidence": "https://www.andrewsonline.co.uk/privacy-policy",
+      "inventory_equivalence_verified": false,
+      "assessment": "ANDREWS ESTATE AGENTS LIMITED (company 00700540) is the estate-agency operator inside the Andrews Property Group headed by ANDREWS & PARTNERS LIMITED (company 00235326). Andrews, Andrews Estate Agents and Andrews Property Group labels, branches and representative offices are reconciled within that group and are not counted as separate auctioneers. The surviving shared-platform inventory is reconciled, but deleted listings and earlier systems remain unverified.",
+      "verified_on": "2026-11-15"
+    },
+    {
+      "brand": "Hunters Auctions",
+      "source": "Hunters Auctions",
+      "canonical_network": "Hunters",
+      "parent_family": "J W Auctions Limited",
+      "region_slug": null,
+      "regional_labels": [
+        "Hunters Auctions",
+        "Hunters Property Auctions"
+      ],
+      "source_url": "https://app.bambooproptech.com/",
+      "collector": "scripts.harvest_bamboo_shared_platform",
+      "shared_feed": "bamboo:hunters",
+      "relationship_evidence": "https://www.hunters.com/selling/auctions/",
+      "inventory_equivalence_verified": false,
+      "assessment": "J W AUCTIONS LIMITED (company 13052757) independently owns and operates the Hunters Auctions business with the written consent of HUNTERS FRANCHISING LIMITED. The Hunters auction trading label is one operator here; Hunters' franchisor, group-owned branches and other franchisees are not counted as additional auctioneers or folded into this inventory. The surviving shared-platform inventory is reconciled, but deleted listings and earlier systems remain unverified.",
+      "verified_on": "2026-11-15"
+    },
+    {
+      "brand": "Webbers",
+      "source": "Webbers",
+      "canonical_network": null,
+      "parent_family": "Webbers Property Services Limited",
+      "region_slug": null,
+      "regional_labels": [
+        "Webbers",
+        "Webbers Estate Agents",
+        "Webbers Property Services"
+      ],
+      "source_url": "https://app.bambooproptech.com/",
+      "collector": "scripts.harvest_bamboo_shared_platform",
+      "shared_feed": "bamboo:webbers",
+      "relationship_evidence": "https://www.webbers.co.uk/privacy-policy/",
+      "inventory_equivalence_verified": false,
+      "assessment": "WEBBERS PROPERTY SERVICES LIMITED (company 02908137) is the canonical operator. Its 13 interconnected offices and Webbers trading labels are attribution within one operator and are not counted as separate auctioneers; Fine & Country marketing is not folded into this Webbers inventory without exact source evidence. Bamboo Auctions is the technology provider. The surviving shared-platform inventory is reconciled, but deleted listings and earlier systems remain unverified.",
+      "verified_on": "2026-11-15"
+    },
+    {
+      "brand": "Lodge & Thomas",
+      "source": "Lodge & Thomas",
+      "canonical_network": null,
+      "parent_family": "Lodge & Thomas partnership",
+      "region_slug": null,
+      "regional_labels": [
+        "Lodge & Thomas",
+        "Care & Co"
+      ],
+      "source_url": "https://app.bambooproptech.com/",
+      "collector": "scripts.harvest_bamboo_shared_platform",
+      "shared_feed": "bamboo:lodgeandthomas",
+      "relationship_evidence": "https://lodgeandthomas.co.uk/about",
+      "inventory_equivalence_verified": false,
+      "assessment": "Lodge & Thomas is an RICS-regulated partnership whose current partners are identified by the firm and RICS. Care & Co is now incorporated with Lodge & Thomas and is not counted as a second current auctioneer, while any earlier Care & Co appearances must retain their historical source label. Bamboo Auctions is the online property-auction technology partner. The surviving shared-platform inventory is reconciled, but deleted listings and earlier systems remain unverified.",
+      "verified_on": "2026-11-15"
+    },
+    {
+      "brand": "My Auction",
+      "source": "My Auction",
+      "canonical_network": null,
+      "parent_family": "MY AUCTION LTD",
+      "region_slug": null,
+      "regional_labels": [
+        "My Auction",
+        "MyAuction"
+      ],
+      "source_url": "https://app.bambooproptech.com/",
+      "collector": "scripts.harvest_bamboo_shared_platform",
+      "shared_feed": "bamboo:myauction",
+      "relationship_evidence": "https://bayesentrepreneurship.fund/news/2024/3/19/bamboo-auctions-has-merged-with-my-auction-to-form-rocket-auctions",
+      "inventory_equivalence_verified": false,
+      "assessment": "MY AUCTION LTD (company 12079924) operated the My Auction property auction house launched in 2019. My Auction merged with Bamboo in March 2024 to form Rocket Auctions. Its exact historical rows retain the My Auction operator and are not relabelled as Rocket or counted twice; Rocket's separately labelled rows remain separate appearances. The surviving shared-platform inventory is reconciled, but deleted listings and pre-Bamboo systems remain unverified.",
+      "verified_on": "2026-11-15"
+    },
+    {
+      "brand": "Keller Williams UK",
+      "source": "Keller Williams UK",
+      "canonical_network": "Keller Williams",
+      "parent_family": "Keller Williams Realty, Inc. and independently owned UK market centres",
+      "region_slug": null,
+      "regional_labels": [
+        "Keller Williams UK",
+        "Keller Williams"
+      ],
+      "source_url": "https://app.bambooproptech.com/",
+      "collector": "scripts.harvest_bamboo_shared_platform",
+      "shared_feed": "bamboo:kellerwilliams",
+      "relationship_evidence": "https://www.kwuk.com/property-auction",
+      "inventory_equivalence_verified": false,
+      "assessment": "Keller Williams UK provides the central property-auction channel powered by Bamboo. Keller Williams Realty, Inc. is responsible for central processing, while UK market centres, offices and agents are independently owned or operated; those office and agent labels are attribution within this exact shared auction inventory and are not counted as additional auctioneers. Original listing text retains the contributing agent. The surviving shared-platform inventory is reconciled, but deleted listings and earlier systems remain unverified.",
+      "verified_on": "2026-11-15"
+    },
+    {
+      "brand": "Stags",
+      "source": "Stags",
+      "canonical_network": null,
+      "parent_family": "Stags",
+      "region_slug": null,
+      "regional_labels": [
+        "Stags",
+        "Stags Online Auctions",
+        "Stags Farm Agency"
+      ],
+      "source_url": "https://stags.bambooauctions.com/",
+      "collector": "scripts.reconcile_stags_platforms",
+      "shared_feed": "bamboo:stags + homeflow:stags-auction-tag",
+      "relationship_evidence": "https://www.stags.co.uk/offices",
+      "inventory_equivalence_verified": false,
+      "assessment": "Stags is the canonical operator across the retained Bamboo white-label archive and Homeflow auction-tag feed. Office, branch and department labels are attribution within one operator and are not counted as separate auctioneers. Thirty same-date strong-particulars overlaps are merged; different-date appearances remain distinct. Surviving feeds are reconciled, but deleted listings and earlier platforms remain unverified.",
+      "verified_on": "2026-11-14"
+    },
+    {
+      "brand": "Carter Jonas",
+      "source": "Carter Jonas",
+      "canonical_network": null,
+      "parent_family": "Carter Jonas LLP",
+      "region_slug": null,
+      "regional_labels": [
+        "Carter Jonas",
+        "Carter Jonas Auctions"
+      ],
+      "source_url": "https://carterjonas.bambooauctions.com/",
+      "collector": "scripts.harvest_bamboo_shared_platform",
+      "shared_feed": "bamboo:carterjonas",
+      "relationship_evidence": "https://www.carterjonas.co.uk/",
+      "inventory_equivalence_verified": false,
+      "assessment": "CARTER JONAS LLP (company OC304417) is the canonical operator; branches and trading labels are attribution within that lineage and are not counted as separate auctioneers. Bamboo Auctions is the technology platform. The surviving shared-platform inventory is reconciled, but deleted listings and earlier platforms remain unverified.",
+      "verified_on": "2026-11-14"
+    },
+    {
+      "brand": "Stags Barnstaple",
+      "source": "Stags",
+      "source_url": "https://www.stags.co.uk/offices",
+      "relationship_evidence": "https://www.stags.co.uk/offices",
+      "assessment": "office label maps to the shared Stags operator and is not a separate auctioneer",
+      "verified_on": "2026-11-14"
+    },
+    {
+      "brand": "Stags Bideford",
+      "source": "Stags",
+      "source_url": "https://www.stags.co.uk/offices",
+      "relationship_evidence": "https://www.stags.co.uk/offices",
+      "assessment": "office label maps to the shared Stags operator and is not a separate auctioneer",
+      "verified_on": "2026-11-14"
+    },
+    {
+      "brand": "Stags Bridport",
+      "source": "Stags",
+      "source_url": "https://www.stags.co.uk/offices",
+      "relationship_evidence": "https://www.stags.co.uk/offices",
+      "assessment": "office label maps to the shared Stags operator and is not a separate auctioneer",
+      "verified_on": "2026-11-14"
+    },
+    {
+      "brand": "Stags Dartmouth",
+      "source": "Stags",
+      "source_url": "https://www.stags.co.uk/offices",
+      "relationship_evidence": "https://www.stags.co.uk/offices",
+      "assessment": "office label maps to the shared Stags operator and is not a separate auctioneer",
+      "verified_on": "2026-11-14"
+    },
+    {
+      "brand": "Stags Dulverton",
+      "source": "Stags",
+      "source_url": "https://www.stags.co.uk/offices",
+      "relationship_evidence": "https://www.stags.co.uk/offices",
+      "assessment": "office label maps to the shared Stags operator and is not a separate auctioneer",
+      "verified_on": "2026-11-14"
+    },
+    {
+      "brand": "Stags Exeter",
+      "source": "Stags",
+      "source_url": "https://www.stags.co.uk/offices",
+      "relationship_evidence": "https://www.stags.co.uk/offices",
+      "assessment": "office label maps to the shared Stags operator and is not a separate auctioneer",
+      "verified_on": "2026-11-14"
+    },
+    {
+      "brand": "Stags Farm Agency",
+      "source": "Stags",
+      "source_url": "https://www.stags.co.uk/offices",
+      "relationship_evidence": "https://www.stags.co.uk/offices",
+      "assessment": "department label maps to the shared Stags operator and is not a separate auctioneer",
+      "verified_on": "2026-11-14"
+    },
+    {
+      "brand": "Stags Honiton",
+      "source": "Stags",
+      "source_url": "https://www.stags.co.uk/offices",
+      "relationship_evidence": "https://www.stags.co.uk/offices",
+      "assessment": "office label maps to the shared Stags operator and is not a separate auctioneer",
+      "verified_on": "2026-11-14"
+    },
+    {
+      "brand": "Stags Kingsbridge",
+      "source": "Stags",
+      "source_url": "https://www.stags.co.uk/offices",
+      "relationship_evidence": "https://www.stags.co.uk/offices",
+      "assessment": "office label maps to the shared Stags operator and is not a separate auctioneer",
+      "verified_on": "2026-11-14"
+    },
+    {
+      "brand": "Stags Launceston",
+      "source": "Stags",
+      "source_url": "https://www.stags.co.uk/offices",
+      "relationship_evidence": "https://www.stags.co.uk/offices",
+      "assessment": "office label maps to the shared Stags operator and is not a separate auctioneer",
+      "verified_on": "2026-11-14"
+    },
+    {
+      "brand": "Stags Okehampton",
+      "source": "Stags",
+      "source_url": "https://www.stags.co.uk/offices",
+      "relationship_evidence": "https://www.stags.co.uk/offices",
+      "assessment": "office label maps to the shared Stags operator and is not a separate auctioneer",
+      "verified_on": "2026-11-14"
+    },
+    {
+      "brand": "Stags Plymouth",
+      "source": "Stags",
+      "source_url": "https://www.stags.co.uk/offices",
+      "relationship_evidence": "https://www.stags.co.uk/offices",
+      "assessment": "office label maps to the shared Stags operator and is not a separate auctioneer",
+      "verified_on": "2026-11-14"
+    },
+    {
+      "brand": "Stags South Molton",
+      "source": "Stags",
+      "source_url": "https://www.stags.co.uk/offices",
+      "relationship_evidence": "https://www.stags.co.uk/offices",
+      "assessment": "office label maps to the shared Stags operator and is not a separate auctioneer",
+      "verified_on": "2026-11-14"
+    },
+    {
+      "brand": "Stags Taunton",
+      "source": "Stags",
+      "source_url": "https://www.stags.co.uk/offices",
+      "relationship_evidence": "https://www.stags.co.uk/offices",
+      "assessment": "office label maps to the shared Stags operator and is not a separate auctioneer",
+      "verified_on": "2026-11-14"
+    },
+    {
+      "brand": "Stags Tavistock",
+      "source": "Stags",
+      "source_url": "https://www.stags.co.uk/offices",
+      "relationship_evidence": "https://www.stags.co.uk/offices",
+      "assessment": "office label maps to the shared Stags operator and is not a separate auctioneer",
+      "verified_on": "2026-11-14"
+    },
+    {
+      "brand": "Stags Tiverton",
+      "source": "Stags",
+      "source_url": "https://www.stags.co.uk/offices",
+      "relationship_evidence": "https://www.stags.co.uk/offices",
+      "assessment": "office label maps to the shared Stags operator and is not a separate auctioneer",
+      "verified_on": "2026-11-14"
+    },
+    {
+      "brand": "Stags Torquay",
+      "source": "Stags",
+      "source_url": "https://www.stags.co.uk/offices",
+      "relationship_evidence": "https://www.stags.co.uk/offices",
+      "assessment": "office label maps to the shared Stags operator and is not a separate auctioneer",
+      "verified_on": "2026-11-14"
+    },
+    {
+      "brand": "Stags Truro",
+      "source": "Stags",
+      "source_url": "https://www.stags.co.uk/offices",
+      "relationship_evidence": "https://www.stags.co.uk/offices",
+      "assessment": "office label maps to the shared Stags operator and is not a separate auctioneer",
+      "verified_on": "2026-11-14"
+    },
+    {
+      "brand": "Stags Wadebridge",
+      "source": "Stags",
+      "source_url": "https://www.stags.co.uk/offices",
+      "relationship_evidence": "https://www.stags.co.uk/offices",
+      "assessment": "office label maps to the shared Stags operator and is not a separate auctioneer",
+      "verified_on": "2026-11-14"
+    },
+    {
+      "brand": "Stags Wellington",
+      "source": "Stags",
+      "source_url": "https://www.stags.co.uk/offices",
+      "relationship_evidence": "https://www.stags.co.uk/offices",
+      "assessment": "office label maps to the shared Stags operator and is not a separate auctioneer",
+      "verified_on": "2026-11-14"
+    },
+    {
+      "brand": "Stags Yeovil",
+      "source": "Stags",
+      "source_url": "https://www.stags.co.uk/offices",
+      "relationship_evidence": "https://www.stags.co.uk/offices",
+      "assessment": "office label maps to the shared Stags operator and is not a separate auctioneer",
+      "verified_on": "2026-11-14"
+    },
+    {
+      "brand": "West Wales Properties",
+      "source": "West Wales Properties",
+      "canonical_network": null,
+      "parent_family": "ASKENS LIMITED and independently operated West Wales Properties franchise companies",
+      "region_slug": null,
+      "regional_labels": [
+        "West Wales Properties",
+        "West Wales Property Auctions",
+        "West Wales Commercial"
+      ],
+      "source_url": "https://app.bambooproptech.com/",
+      "collector": "scripts.harvest_bamboo_shared_platform",
+      "shared_feed": "bamboo:westwalesproperties",
+      "relationship_evidence": "https://westwalesproperties.co.uk/contact-us/",
+      "inventory_equivalence_verified": false,
+      "assessment": "ASKENS LIMITED (company 03304253) is the franchisor for the West Wales Properties network. Its offices and franchise companies are attribution within this exact shared auction inventory and are not counted as additional auctioneers. The surviving shared-platform inventory is reconciled, but deleted listings and earlier systems remain unverified.",
+      "verified_on": "2026-11-15"
+    },
+    {
+      "brand": "Howkins & Harrison",
+      "source": "Howkins & Harrison",
+      "canonical_network": null,
+      "parent_family": "HOWKINS AND HARRISON LLP",
+      "region_slug": null,
+      "regional_labels": [
+        "Howkins & Harrison",
+        "Howkins and Harrison"
+      ],
+      "source_url": "https://app.bambooproptech.com/",
+      "collector": "scripts.harvest_bamboo_shared_platform",
+      "shared_feed": "bamboo:howkinsandharrison",
+      "relationship_evidence": "https://www.howkinsandharrison.co.uk/privacy-policy/",
+      "inventory_equivalence_verified": false,
+      "assessment": "HOWKINS AND HARRISON LLP (company OC316701) is the canonical operator. Its branches and ampersand/plain-and trading labels are attribution within one auctioneer and are not counted separately. The surviving shared-platform inventory is reconciled, but deleted listings and earlier systems remain unverified.",
+      "verified_on": "2026-11-15"
+    },
+    {
+      "brand": "Arron James Online Auction",
+      "source": "Arron James Online Auction",
+      "canonical_network": null,
+      "parent_family": "ARRON JAMES LTD",
+      "region_slug": null,
+      "regional_labels": [
+        "Arron James Online Auction",
+        "Arron James"
+      ],
+      "source_url": "https://app.bambooproptech.com/",
+      "collector": "scripts.harvest_bamboo_shared_platform",
+      "shared_feed": "bamboo:arronjames",
+      "relationship_evidence": "https://find-and-update.company-information.service.gov.uk/company/11649468",
+      "inventory_equivalence_verified": false,
+      "assessment": "ARRON JAMES LTD (company 11649468) is the canonical operator behind the Arron James Online Auction label. The shortened Arron James trading label is not counted as another auctioneer. The surviving shared-platform inventory is reconciled, but deleted listings and earlier systems remain unverified.",
+      "verified_on": "2026-11-15"
+    },
+    {
+      "brand": "Tutis Estates",
+      "source": "Tutis Estates",
+      "canonical_network": null,
+      "parent_family": "TUTIS ESTATES LIMITED",
+      "region_slug": null,
+      "regional_labels": [
+        "Tutis Estates",
+        "Tutis Auctions"
+      ],
+      "source_url": "https://app.bambooproptech.com/",
+      "collector": "scripts.harvest_bamboo_shared_platform",
+      "shared_feed": "bamboo:tutisestates",
+      "relationship_evidence": "https://find-and-update.company-information.service.gov.uk/company/07845303",
+      "inventory_equivalence_verified": false,
+      "assessment": "TUTIS ESTATES LIMITED (company 07845303) is the canonical operator behind Tutis Estates and the Tutis Auctions trading label. Those labels are one auctioneer here, while Bamboo Auctions is the technology provider. The surviving shared-platform inventory is reconciled after one duplicate source listing was collapsed with both stable IDs and URLs retained; deleted listings and earlier systems remain unverified.",
+      "verified_on": "2026-11-15"
+    },
+    {
+      "brand": "Haslams",
+      "source": "Haslams",
+      "canonical_network": null,
+      "parent_family": "HASLAMS ESTATE AGENTS LIMITED",
+      "region_slug": null,
+      "regional_labels": [
+        "Haslams",
+        "Haslams Estate Agents"
+      ],
+      "source_url": "https://app.bambooproptech.com/",
+      "collector": "scripts.harvest_bamboo_shared_platform",
+      "shared_feed": "bamboo:haslams",
+      "relationship_evidence": "https://haslams.net/legal/",
+      "inventory_equivalence_verified": false,
+      "assessment": "HASLAMS ESTATE AGENTS LIMITED (company 02957717) is the canonical operator behind the Haslams auction inventory. Haslams Estate Agents is a trading label and its representative offices are not counted as extra auctioneers. The surviving shared-platform inventory is reconciled, but deleted listings and earlier systems remain unverified.",
+      "verified_on": "2026-11-15"
+    },
+    {
+      "brand": "Luscombe Maye",
+      "source": "Luscombe Maye",
+      "canonical_network": null,
+      "parent_family": "LUSCOMBE MAYE (1873) LTD",
+      "region_slug": null,
+      "regional_labels": [
+        "Luscombe Maye",
+        "Luscombe Maye Online Auctions"
+      ],
+      "source_url": "https://app.bambooproptech.com/",
+      "collector": "scripts.harvest_bamboo_shared_platform",
+      "shared_feed": "bamboo:luscombemaye",
+      "relationship_evidence": "https://luscombemaye.com/auction-properties/",
+      "inventory_equivalence_verified": false,
+      "assessment": "LUSCOMBE MAYE (1873) LTD (company 13039587) is the canonical operator behind Luscombe Maye's online property auctions. Its offices and the shortened or online-auction labels are attribution within one auctioneer; Bamboo Auctions is the technology partner. The surviving shared-platform inventory is reconciled, but deleted listings and earlier systems remain unverified.",
+      "verified_on": "2026-11-15"
+    },
+    {
+      "brand": "Killens Online Auction",
+      "source": "Killens Online Auction",
+      "canonical_network": null,
+      "parent_family": "KILLENS LIMITED LIABILITY PARTNERSHIP",
+      "region_slug": null,
+      "regional_labels": [
+        "Killens",
+        "Killens LLP",
+        "Killens Online Auction"
+      ],
+      "source_url": "https://app.bambooproptech.com/",
+      "collector": "scripts.harvest_bamboo_shared_platform",
+      "shared_feed": "bamboo:killens",
+      "relationship_evidence": "https://www.killens.org.uk/auctions/online-property-auctions/",
+      "inventory_equivalence_verified": false,
+      "assessment": "KILLENS LIMITED LIABILITY PARTNERSHIP (company OC335754) is the canonical operator behind Killens and Killens Online Auction. Its Chew Magna, Wells and Mendip Auction Rooms locations are offices within the same operator and are not counted as extra auctioneers. Two same-date Henton land interests remain separate because their guides and published descriptions differ. The surviving shared-platform inventory is reconciled, but deleted listings and earlier systems remain unverified.",
+      "verified_on": "2026-11-15"
+    },
+    {
+      "brand": "Bramleys",
+      "source": "Bramleys LLP",
+      "canonical_network": null,
+      "parent_family": "BRAMLEYS LLP",
+      "region_slug": null,
+      "regional_labels": [
+        "Bramleys",
+        "Bramleys LLP",
+        "Bramleys Estate Agents"
+      ],
+      "source_url": "https://www.bramleys.com/auction/under-our-hammer/",
+      "collector": "scripts/harvest_bramleys_news.py",
+      "shared_feed": null,
+      "relationship_evidence": "https://www.bramleys.com/",
+      "inventory_equivalence_verified": false,
+      "assessment": "Bramleys, Bramleys LLP and Bramleys Estate Agents are labels for one operator and are not counted as separate auctioneers. The first-party news collector retains individually evidenced historical auction appearances; the current property sitemap and selected news articles do not establish complete historical catalogue coverage.",
+      "verified_on": "2026-11-25"
+    }
+  ],
+  "priority_assessments": [
+    {
+      "auctioneer": "Wilsons Property Auctions",
+      "state": "CURRENT_COLLECTOR_IMPLEMENTED",
+      "collector_verified": true,
+      "current_catalogue_detected": true,
+      "checked_on": "2026-10-06",
+      "source_url": "https://www.wilsonsauctions.com/auctions/land-property-auctions",
+      "collector_module": "collectors.wilsons",
+      "scope": "Current/upcoming UK property event lot-summary feed reconciled against event totalCount; Republic of Ireland excluded."
+    },
+    {
+      "auctioneer": "Sutton Kersh",
+      "state": "CURRENT_COLLECTOR_IMPLEMENTED",
+      "collector_verified": true,
+      "collector_module": "collectors.current_property_catalogues",
+      "scope": "Current catalogue detail traversal; historical collectors unchanged"
+    },
+    {
+      "auctioneer": "Cheffins",
+      "state": "TIMED_COLLECTOR_IMPLEMENTED_ROSTRUM_RECONCILIATION_REQUIRED",
+      "collector_verified": true,
+      "checked_on": "2026-10-17",
+      "source_url": "https://www.cheffins.co.uk/property-auctions.htm",
+      "failure_reason": "Live timed collector verified: 19 discovered records, 4 inspected details (including one past withdrawn residential lot), 3 upcoming commercial lots. Production publication acceptance and separate rostrum catalogue reconciliation remain outstanding.",
+      "current_catalogue_detected": true,
+      "evidence_urls": [
+        "https://timedpropertyauctions.cheffins.co.uk/search",
+        "https://auctions.thecpn.co.uk/lot/details/254eea64-6e3b-4843-a8ad-5dd21cebc71b",
+        "https://auctions.thecpn.co.uk/lot/details/777d4f73-ffcd-4114-a3c2-e78b6390b715",
+        "https://auctions.thecpn.co.uk/lot/details/49d020bb-3c27-4be7-a5f3-4ae82e4540fa"
+      ],
+      "collector_module": "collectors.cheffins_current",
+      "scope": "Timed/CPN catalogue only; separate rostrum catalogue unverified"
+    },
+    {
+      "auctioneer": "Edward Mellor",
+      "state": "CURRENT_COLLECTOR_IMPLEMENTED",
+      "collector_verified": true,
+      "collector_module": "collectors.current_property_catalogues",
+      "scope": "Current catalogue detail traversal; historical collectors unchanged"
+    },
+    {
+      "auctioneer": "Under The Hammer",
+      "state": "CURRENT_COLLECTOR_IMPLEMENTED",
+      "collector_verified": true,
+      "collector_module": "collectors.under_the_hammer",
+      "scope": "Complete public catalogue API pagination and current-lot classification; past rows excluded from current board"
+    },
+    {
+      "auctioneer": "Hollis Morgan",
+      "state": "CURRENT_COLLECTOR_IMPLEMENTED",
+      "collector_verified": false,
+      "checked_on": "2026-10-22",
+      "scope": "Live online auction; current listings and PDF archives",
+      "failure_reason": "Recent-listing denominator not independently stated; historical archive already partly banked.",
+      "catalogue_urls": [
+        "https://www.hollismorgan.co.uk/search-auction/?bid=11&showstc=on&orderby=lot_no+asc&extra_2%21=501%2C502"
+      ],
+      "historical_names": [
+        "Hollis Morgan"
+      ]
+    },
+    {
+      "auctioneer": "Loveitts",
+      "state": "CURRENT_INVENTORY_MATCHED_CANONICAL_HEALTH_ACCEPTANCE_PENDING",
+      "collector_verified": true,
+      "collector_module": "collectors.auction_house_regions_resilient",
+      "canonical_source": "Auction House Coventry & Warwickshire",
+      "checked_on": "2026-10-17",
+      "source_url": "https://www.loveitts.co.uk/auctions",
+      "current_catalogue_detected": true,
+      "scope": "Dated manual reconciliation: 22 Loveitts current listings across two pages matched by address and postcode to the existing 24-lot canonical regional feed. No independent collector or duplicate property rows added.",
+      "failure_reason": "Current Loveitts inventory matched to Auction House Coventry & Warwickshire. Separate Loveitts health attribution and continuing catalogue divergence monitoring remain pending; this is not blanket future inventory sign-off.",
+      "evidence_urls": [
+        "https://www.loveitts.co.uk/auctions",
+        "https://www.loveitts.co.uk/auctions?page=2",
+        "https://www.auctionhouse.co.uk/loveitts",
+        "https://www.auctionhouse.co.uk/coventryandwarwickshire"
+      ],
+      "evidence_file": "docs/loveitts-reconciliation-2026-10-17.md"
+    },
+    {
+      "auctioneer": "iamsold",
+      "state": "CURRENT_COLLECTOR_IMPLEMENTED",
+      "collector_verified": true,
+      "current_catalogue_detected": true,
+      "checked_on": "2026-10-06",
+      "source_url": "https://www.iamsold.co.uk/properties/",
+      "collector_module": "collectors.iamsold",
+      "scope": "National commercial, hotel, garage and land categories; all pages traversed and details classified. Residential categories not traversed."
+    },
+    {
+      "auctioneer": "Connells Property Auctions",
+      "state": "IAMSOLD_RELATIONSHIP_VERIFIED_INVENTORY_RECONCILIATION_REQUIRED",
+      "collector_verified": false,
+      "checked_on": "2026-10-17",
+      "canonical_source": "iamsold",
+      "source_url": "https://www.connells.co.uk/services/modern-method-of-auction",
+      "evidence_urls": [
+        "https://www.connells.co.uk/services/modern-method-of-auction"
+      ],
+      "scope": "Connells explicitly describes its modern method of auction as provided through iamsold. This establishes a distribution relationship, not that every Connells lot or traditional/group auction is ingested.",
+      "failure_reason": "Existing iamsold collector is available; brand-level current commercial inventory and any separate traditional catalogue remain unverified. Do not create duplicate rows or mark the brand complete from group membership alone."
+    },
+    {
+      "auctioneer": "Fox & Sons Property Auctions",
+      "state": "UPCOMING_CATALOGUE_PENDING_SHARED_RESULTS_IDENTIFIED",
+      "collector_verified": false,
+      "checked_on": "2026-10-17",
+      "canonical_source": "Barnard Marcus",
+      "source_url": "https://www.foxandsonsauctions.co.uk/Current_Auction.html",
+      "evidence_urls": [
+        "https://www.foxandsonsauctions.co.uk/",
+        "https://www.foxandsonsauctions.co.uk/Current_Auction.html"
+      ],
+      "scope": "Current-auction page invites entries for 17 November 2026. Homepage publishes 22 results from 15 October, all linking to exact Barnard Marcus lot pages. Separate modern-method auctions also exist through iamsold; this is not a whole-brand equivalence claim.",
+      "failure_reason": "First-party shared catalogue relationship verified, but Barnard Marcus current-source health is degraded and post-auction/brand inventory reconciliation is incomplete. No duplicate collector or automatic merged-source sign-off added."
+    },
+    {
+      "auctioneer": "Aberdein Considine",
+      "state": "PRIMARY_SOURCE_RECONCILIATION_REQUIRED",
+      "collector_verified": false
+    },
+    {
+      "auctioneer": "SW Property Auctions",
+      "state": "PRIMARY_SOURCE_RECONCILIATION_REQUIRED",
+      "collector_verified": false
+    },
+    {
+      "auctioneer": "Commercial.Auction",
+      "state": "PRIMARY_SOURCE_RECONCILIATION_REQUIRED",
+      "collector_verified": false
+    },
+    {
+      "auctioneer": "Resi.Auction",
+      "state": "PRIMARY_SOURCE_RECONCILIATION_REQUIRED",
+      "collector_verified": false
+    },
+    {
+      "auctioneer": "Probate.Auction",
+      "state": "PRIMARY_SOURCE_RECONCILIATION_REQUIRED",
+      "collector_verified": false
+    },
+    {
+      "auctioneer": "Shepherd Commercial Auctions",
+      "state": "CURRENT_COLLECTOR_IMPLEMENTED",
+      "checked_on": "2026-10-22",
+      "scope": "HTML catalogue and detail pages",
+      "failure_reason": "Whole-catalogue denominator unavailable; 20-year archive import remains outstanding.",
+      "catalogue_urls": [
+        "https://www.shepherd.co.uk/auctions/auctions-search/"
+      ],
+      "historical_names": [
+        "Shepherd Commercial Auctions"
+      ]
+    },
+    {
+      "auctioneer": "Knight Frank Auctions",
+      "state": "CURRENT_COLLECTOR_REPAIRED",
+      "checked_on": "2026-10-22",
+      "scope": "Public catalogue search form and detail pages",
+      "failure_reason": "Production reconciliation required after deployment; retain past-auction outcome updates.",
+      "catalogue_urls": [
+        "https://www.knightfrankauctions.com/forthcoming-auctions/"
+      ],
+      "historical_names": [
+        "Knight Frank Auctions"
+      ]
+    },
+    {
+      "auctioneer": "Maggs & Allen",
+      "state": "CURRENT_COLLECTOR_IMPLEMENTED",
+      "checked_on": "2026-10-22",
+      "scope": "HTML auction cards, detail pages and retained results",
+      "failure_reason": "Some particulars omit exact auction year; preserve these as unresolved, not invented dates.",
+      "catalogue_urls": [
+        "https://www.maggsandallen.co.uk/search-auction/"
+      ],
+      "historical_names": [
+        "Maggs & Allen"
+      ]
+    },
+    {
+      "auctioneer": "Prime Property Auctions",
+      "state": "CURRENT_COLLECTOR_IMPLEMENTED",
+      "checked_on": "2026-10-22",
+      "scope": "Timed event catalogues and lot pages",
+      "failure_reason": "Factual summaries only. Marketing prose and photographs withheld; live bids are not guides or sale results.",
+      "catalogue_urls": [
+        "https://bid.primepropertyauctions.co.uk/"
+      ],
+      "historical_names": [
+        "Prime Property Auctions"
+      ]
+    },
+    {
+      "auctioneer": "Cottons",
+      "state": "HISTORICAL_COLLECTOR_ONLY",
+      "checked_on": "2026-10-22",
+      "scope": "Live room/online auction; PDF catalogues and results",
+      "failure_reason": "Historical result collection exists; current catalogue/guide/tenancy enrichment is not integrated.",
+      "catalogue_urls": [
+        "https://www.cottons.co.uk/auction-archive/"
+      ],
+      "historical_names": [
+        "Cottons"
+      ]
+    },
+    {
+      "auctioneer": "Bradley Hall Auctions",
+      "state": "ACCESS_UNRESOLVED",
+      "checked_on": "2026-10-22",
+      "scope": "Online property auction",
+      "failure_reason": "Official catalogue returned HTTP 403 in this environment. No current ingestion verified.",
+      "catalogue_urls": [
+        "https://auction.bradleyhall.co.uk/"
+      ],
+      "historical_names": [
+        "Bradley Hall Auctions"
+      ]
+    },
+    {
+      "auctioneer": "Landwood Property Auctions",
+      "state": "ACCESS_UNRESOLVED",
+      "checked_on": "2026-10-22",
+      "scope": "Online property auction",
+      "failure_reason": "Official catalogue returned HTTP 403 in this environment. No current ingestion verified.",
+      "catalogue_urls": [
+        "https://www.landwoodpropertyauctions.com/future-auctions"
+      ],
+      "historical_names": [
+        "Landwood Property Auctions"
+      ]
+    },
+    {
+      "auctioneer": "Goldings Auctions",
+      "state": "ACCESS_UNRESOLVED",
+      "checked_on": "2026-10-22",
+      "scope": "Property auctions and historical results",
+      "failure_reason": "Current official site returned HTTP 403 here. Historical results already banked.",
+      "catalogue_urls": [
+        "https://www.goldingsauctions.co.uk/"
+      ],
+      "historical_names": [
+        "Goldings Auctions"
+      ]
+    },
+    {
+      "auctioneer": "Shonki Bros",
+      "state": "CURRENT_COLLECTOR_IMPLEMENTED",
+      "checked_on": "2026-10-22",
+      "scope": "Live streamed auction; Internet, telephone and proxy bidding",
+      "failure_reason": "No independent offered-lot total. Separate operator from Kal Sangra Shonki Brothers.",
+      "catalogue_urls": [
+        "https://www.shonkibros.com/auctions/latest-auctions/view"
+      ],
+      "historical_names": [
+        "Shonki Bros"
+      ]
+    },
+    {
+      "auctioneer": "Brown & Co",
+      "state": "HISTORICAL_COLLECTOR_ONLY",
+      "checked_on": "2026-10-22",
+      "scope": "Live stream and online property auctions",
+      "failure_reason": "Property auction collector outstanding; machinery auction platform must not be ingested as property.",
+      "catalogue_urls": [
+        "https://www.brown-co.com/auctions/property-land"
+      ],
+      "historical_names": [
+        "Brown&Co"
+      ]
+    },
+    {
+      "auctioneer": "Greenslade Taylor Hunt",
+      "state": "COLLECTOR_IMPLEMENTED_PARTIAL_HISTORY",
+      "checked_on": "2026-10-22",
+      "scope": "199 auction-tagged property pages across 17 search pages; source property IDs and unit extents retained",
+      "failure_reason": "Five dated commercial historical appearances validated locally; no current commercial records established. Ten date/particular failures remain and commercial scope is conservative; completeness unknown.",
+      "catalogue_urls": [
+        "https://www.gth.net/properties/sales/tag-auction"
+      ],
+      "historical_names": [
+        "Greenslade Taylor Hunt"
+      ]
+    },
+    {
+      "auctioneer": "First for Auctions",
+      "state": "ACCESS_UNRESOLVED",
+      "checked_on": "2026-10-22",
+      "scope": "Online commercial and residential auctions",
+      "failure_reason": "Commercial service confirmed; online catalogue returned HTTP 403. No ingestion verified.",
+      "catalogue_urls": [
+        "https://www.firstforauctions.co.uk/buyers/commercial-auction/"
+      ],
+      "historical_names": [
+        "First for Auctions"
+      ]
+    },
+    {
+      "auctioneer": "Agents Property Auction",
+      "state": "COLLECTOR_IMPLEMENTED_PENDING_PRODUCTION",
+      "checked_on": "2026-10-22",
+      "scope": "All published search lots via session-bound pagination, both price orders and property-type reconciliation",
+      "failure_reason": "215 advertised lots reconciled and parsed locally; six eligible commercial interests. Three have no exact published auction date. Production publication pending.",
+      "catalogue_urls": [
+        "https://www.agentspropertyauction.com/property-search/"
+      ],
+      "historical_names": [
+        "Agents Property Auction"
+      ]
+    },
+    {
+      "auctioneer": "Kivells",
+      "state": "CURRENT_COLLECTOR_MISSING",
+      "checked_on": "2026-10-22",
+      "scope": "Property and land auctions",
+      "failure_reason": "Additional omission identified from official catalogue. Commercial classification and dated lots require integration.",
+      "catalogue_urls": [
+        "https://www.kivells.com/properties-for-auction"
+      ],
+      "historical_names": [
+        "Kivells"
+      ]
+    },
+    {
+      "auctioneer": "Auction House Notts & Derby",
+      "state": "SHARED_FEED_WITH_LOT_PROVENANCE",
+      "checked_on": "2026-10-22",
+      "scope": "Auction House shared Midlands feed",
+      "failure_reason": "Canonical Midlands collection records individual storefront lot URLs; commercial completeness remains unverified until all classifications reconcile.",
+      "catalogue_urls": [
+        "https://www.auctionhouse.co.uk/nottsandderby"
+      ],
+      "historical_names": [
+        "Auction House Notts & Derby"
+      ],
+      "canonical_source": "Auction House Midlands",
+      "storefront_region": "nottsandderby",
+      "brand_names": [
+        "Auction House Nottinghamshire & Derby"
+      ]
+    }
+  ]
+}
