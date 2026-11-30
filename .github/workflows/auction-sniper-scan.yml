@@ -37,6 +37,7 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
+          # Re-run the production scan after migration dependency updates.
           pip install -r requirements.txt
           pip install playwright pytest
           python -m playwright install chromium
