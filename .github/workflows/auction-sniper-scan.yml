@@ -93,6 +93,7 @@ jobs:
         working-directory: ${{ runner.temp }}/verified-runtime
         run: |
           python -m scripts.revalidate_snapshot
+          PYTHONPATH="$PWD" python "$GITHUB_WORKSPACE/scripts/qualify_recovery_snapshot.py"
           python -m scripts.validate_publication
           python -m scripts.check_collection_freshness --max-age-hours 14
       - name: Preserve validated snapshot
