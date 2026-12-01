@@ -1,0 +1,118 @@
+name: Auction Geek public recovery
+
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: ['Auction Sniper Scan']
+    types: [completed]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: auction-geek-public-recovery
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      SITE_ORIGIN: https://auctiongeek.co.uk
+      CLOUDFLARE_ACCOUNT_ID: e4fd30472d40a92c31392a986f9e71d3
+      WRANGLER_SEND_METRICS: 'false'
+    steps:
+      - name: Checkout validated data destination
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Checkout complete existing site runtime
+        uses: actions/checkout@v4
+        with:
+          repository: garethburke5/Commercial-Auction-Sniper
+          ref: 5dd8f8ee3950973f47d8cc944d7e08f2f15aeb36
+          path: verified-runtime
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/data/auction_history/sources/
+            !/data/auction_history/auctions/
+            !/data/auction_history/appearances/
+            !/data/auction_history/.auction_history.sqlite.*
+            !/data/historical_source_corpus/raw/
+            !/data/historical_raw/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install public exporter
+        working-directory: verified-runtime
+        run: pip install -r web_platform/requirements-cloudflare.txt
+      - name: Require validated fresh catalogue
+        run: |
+          test -s data/properties.json
+          cp data/properties.json verified-runtime/data/properties.json
+          cd verified-runtime
+          python -m scripts.validate_publication
+          python -m scripts.check_collection_freshness --max-age-hours 14
+      - name: Preserve existing account and billing configuration
+        working-directory: verified-runtime
+        run: |
+          python - <<'PY'
+          import json, os, urllib.request
+          with urllib.request.urlopen('https://auctiongeek.co.uk/platform-config.json', timeout=30) as response:
+              config = json.load(response)
+          if config.get('accounts_enabled') is not True or not isinstance(config.get('billing_enabled'), bool):
+              raise ValueError('Cannot verify existing production account configuration')
+          from web_platform.public_config import validate_accounts
+          validate_accounts(config)
+          with open(os.environ['GITHUB_ENV'], 'a') as out:
+              for field, variable in [('supabase_url','SUPABASE_URL'),('supabase_key','SUPABASE_PUBLISHABLE_KEY'),('api_origin','PRIVATE_API_ORIGIN')]:
+                  value = config[field]
+                  if '\n' in value or '\r' in value:
+                      raise ValueError('Invalid public configuration')
+                  out.write(f'{variable}={value}\n')
+              out.write('BILLING_LIVE='+str(config['billing_enabled']).lower()+'\n')
+          PY
+      - name: Build production site and check free-plan limits
+        working-directory: verified-runtime
+        run: |
+          python -m web_platform.cloudflare
+          npx --yes wrangler@4.153.0 deploy --dry-run
+      - name: Preserve ready public build
+        uses: actions/upload-artifact@v4
+        with:
+          name: validated-public-site
+          path: verified-runtime/public-dist
+          retention-days: 3
+      - name: Deploy existing Cloudflare Worker
+        working-directory: verified-runtime
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "::error::Configure the existing Cloudflare deployment token as CLOUDFLARE_API_TOKEN in this repository."
+            exit 1
+          fi
+          python -m scripts.check_collection_freshness --max-age-hours 14
+          npx --yes wrangler@4.153.0 deploy
+      - name: Verify live listings
+        working-directory: verified-runtime
+        run: python scripts/verify_live_platform.py --origin "$SITE_ORIGIN" --output data/cloudflare_live_verification.json
+      - name: Preserve publication evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cloudflare-production-evidence
+          path: |
+            verified-runtime/public-dist-search-audit.json
+            verified-runtime/public-dist/deployment.json
+            verified-runtime/data/cloudflare_live_verification.json
+          if-no-files-found: ignore
