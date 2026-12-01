@@ -2,6 +2,9 @@ name: Auction Geek public recovery
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/production-publication.yml']
   workflow_run:
     workflows: ['Auction Sniper Scan']
     types: [completed]
@@ -15,7 +18,7 @@ concurrency:
 
 jobs:
   publish:
-    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main')
+    if: github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main')
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     env:
@@ -66,12 +69,33 @@ jobs:
         working-directory: verified-runtime
         run: |
           python - <<'PY'
-          import json, os, urllib.request
-          with urllib.request.urlopen('https://auctiongeek.co.uk/platform-config.json', timeout=30) as response:
-              config = json.load(response)
+          import hashlib, json, os, urllib.error, urllib.request
+          from pathlib import Path
+          from web_platform.public_config import account_config, validate_accounts
+          request = urllib.request.Request(
+              'https://auctiongeek.co.uk/platform-config.json',
+              headers={'User-Agent': 'Mozilla/5.0 (compatible; AuctionGeekRelease/1.0)', 'Accept': 'application/json'})
+          try:
+              with urllib.request.urlopen(request, timeout=30) as response:
+                  config = json.load(response)
+              print('Using current public account configuration')
+          except urllib.error.HTTPError as exc:
+              if exc.code != 403:
+                  raise
+              # The successful 2026-11-14 deployment (run 43646305660,
+              # job 132606470967) had all four build variables empty.
+              # Its browser-safe configuration blob is identical to this
+              # pinned runtime. Billing was disabled by account_config.
+              raw = Path('web_platform/public-account-config.json').read_bytes()
+              blob = hashlib.sha1(('blob %d\0' % len(raw)).encode() + raw).hexdigest()
+              if blob != '46da1aedfff82e9f17c208970fc42727fa6269f4':
+                  raise ValueError('Known production configuration blob changed')
+              config = account_config('https://auctiongeek.co.uk', environ={})
+              if config.get('billing_enabled') is not False:
+                  raise ValueError('Unexpected billing mode in known production configuration')
+              print('Using verified previous production configuration (billing remains disabled)')
           if config.get('accounts_enabled') is not True or not isinstance(config.get('billing_enabled'), bool):
               raise ValueError('Cannot verify existing production account configuration')
-          from web_platform.public_config import validate_accounts
           validate_accounts(config)
           with open(os.environ['GITHUB_ENV'], 'a') as out:
               for field, variable in [('supabase_url','SUPABASE_URL'),('supabase_key','SUPABASE_PUBLISHABLE_KEY'),('api_origin','PRIVATE_API_ORIGIN')]:
