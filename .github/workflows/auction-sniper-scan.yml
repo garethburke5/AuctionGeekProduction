@@ -50,7 +50,7 @@ jobs:
             test "$(git hash-object data/properties.json)" = '711a0eef935aeb265923854d251ad3fa0ca44b6d'
           fi
           python -m compileall -q collectors run_collectors.py run_collectors_resilient.py scripts
-          python -c 'import run_collectors_resilient'
+          python -c 'import run_collectors_resilient as r; r._install_replacements()'
       - name: Install public brochure text recovery
         timeout-minutes: 5
         run: |
