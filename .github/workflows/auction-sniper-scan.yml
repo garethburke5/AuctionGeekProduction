@@ -20,89 +20,94 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     steps:
-      - name: Checkout production branch
+      - name: Checkout destination
         uses: actions/checkout@v4
         with:
           ref: main
-          fetch-depth: 0
-          # Keep commit ancestry for safe rebases without downloading every
-          # obsolete version of the growing historical evidence corpus.
-          filter: blob:none
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
+          fetch-depth: 1
+      - name: Checkout complete verified collector runtime
+        uses: actions/checkout@v4
+        with:
+          repository: garethburke5/Commercial-Auction-Sniper
+          ref: 5dd8f8ee3950973f47d8cc944d7e08f2f15aeb36
+          path: verified-runtime
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/data/auction_history/sources/
+            !/data/auction_history/auctions/
+            !/data/auction_history/appearances/
+            !/data/auction_history/database_parts/
+            !/data/auction_history/auction_history.sqlite.gz
+            !/data/auction_history/.auction_history.sqlite.*
+            !/data/historical_source_corpus/raw/
+            !/data/historical_raw/
+      - name: Isolate source checkout and preserve prior published catalogue
+        run: |
+          mv verified-runtime "$RUNNER_TEMP/verified-runtime"
+          cd "$RUNNER_TEMP/verified-runtime"
+          test "$(git rev-parse HEAD)" = '5dd8f8ee3950973f47d8cc944d7e08f2f15aeb36'
+          test "$(git hash-object data/properties.json)" = '711a0eef935aeb265923854d251ad3fa0ca44b6d'
+          if [ -f "$GITHUB_WORKSPACE/data/properties.json" ]; then
+            cp "$GITHUB_WORKSPACE/data/properties.json" data/properties.json
+          fi
+      - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-
-      - name: Install dependencies
+      - name: Install collector dependencies
+        working-directory: ${{ runner.temp }}/verified-runtime
         run: |
-          python -m pip install --upgrade pip
-          # Re-run the production scan after migration dependency updates.
-          pip install -r requirements.txt
-          pip install playwright pytest
+          pip install -r requirements.txt playwright pytest
           python -m playwright install chromium
-
-      - name: Seed previous verified snapshot without cloning history
+      - name: Preflight full collector runtime
+        working-directory: ${{ runner.temp }}/verified-runtime
         run: |
-          mkdir -p data
-          if [ ! -f data/properties.json ]; then
-            curl --fail --retry 3 -L 'https://raw.githubusercontent.com/garethburke5/Commercial-Auction-Sniper/5dd8f8ee3950973f47d8cc944d7e08f2f15aeb36/data/properties.json' -o data/properties.json
-            test "$(git hash-object data/properties.json)" = '711a0eef935aeb265923854d251ad3fa0ca44b6d'
-          fi
-          python -m compileall -q collectors run_collectors.py run_collectors_resilient.py scripts
+          python -m compileall -q collectors run_collectors.py run_collectors_resilient.py
           python -c 'import run_collectors_resilient as r; r._install_replacements()'
-      - name: Install public brochure text recovery
-        timeout-minutes: 5
+      - name: Install brochure text recovery
         run: |
           if ! command -v pdftotext >/dev/null || ! command -v tesseract >/dev/null; then
-            sudo apt-get -o Acquire::Retries=1 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 update -qq
-            sudo apt-get -o Acquire::Retries=1 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 install -y -qq poppler-utils tesseract-ocr
+            sudo apt-get -o Acquire::Retries=1 update -qq
+            sudo apt-get -o Acquire::Retries=1 install -y -qq poppler-utils tesseract-ocr
           fi
-          pdftotext -v
-          tesseract --version
-
       - name: Run production collectors
+        working-directory: ${{ runner.temp }}/verified-runtime
         env:
           SAVILLS_EMAIL: ${{ secrets.SAVILLS_EMAIL }}
           SAVILLS_PASSWORD: ${{ secrets.SAVILLS_PASSWORD }}
         run: python -u run_collectors_resilient.py
-
-      - name: Preserve last-known-good rows for temporary source outages
+      - name: Preserve last-known-good rows
+        working-directory: ${{ runner.temp }}/verified-runtime
         run: python -m collectors.publication_resilience
-
-      - name: Preserve candidate for publication diagnostics
+      - name: Preserve candidate for diagnostics
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: candidate-unpublished-snapshot
-          path: data/properties.json
+          path: ${{ runner.temp }}/verified-runtime/data/properties.json
           retention-days: 7
           if-no-files-found: warn
-
-      - name: Validate candidate snapshot before publish
-        run: python -m scripts.validate_publication
-
-      - name: Require a fresh collection timestamp
-        run: python -m scripts.check_collection_freshness --max-age-hours 14
-
-      - name: Preserve validated snapshot artifact
+      - name: Validate fresh snapshot
+        working-directory: ${{ runner.temp }}/verified-runtime
+        run: |
+          python -m scripts.revalidate_snapshot
+          python -m scripts.validate_publication
+          python -m scripts.check_collection_freshness --max-age-hours 14
+      - name: Preserve validated snapshot
         uses: actions/upload-artifact@v4
         with:
           name: validated-live-snapshot
-          path: data/properties.json
+          path: ${{ runner.temp }}/verified-runtime/data/properties.json
           retention-days: 7
-
-      - name: Publish validated refreshed snapshot
+      - name: Publish validated snapshot in slim repository
         run: |
           git config user.name 'Auction Sniper Bot'
           git config user.email 'actions@users.noreply.github.com'
-          cp data/properties.json /tmp/auction-sniper-properties.json
-          if git ls-files --error-unmatch data/properties.json >/dev/null 2>&1; then git restore data/properties.json; else rm data/properties.json; fi
-          git stash push --include-untracked -m 'collector diagnostics during publication'
           git pull --rebase origin main
-          cp /tmp/auction-sniper-properties.json data/properties.json
-          python -m scripts.revalidate_snapshot
-          python -m scripts.validate_publication
+          mkdir -p data
+          cp "$RUNNER_TEMP/verified-runtime/data/properties.json" data/properties.json
           git add data/properties.json
           if ! git diff --cached --quiet; then
             git commit -m 'Refresh canonical Auction Sniper production state'
