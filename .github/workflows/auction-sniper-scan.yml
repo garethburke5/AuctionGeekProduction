@@ -18,7 +18,8 @@ concurrency:
 jobs:
   scan:
     runs-on: ubuntu-24.04
-    timeout-minutes: 90
+    # Allow slow regional collectors to finish within the four-hour scan interval.
+    timeout-minutes: 180
     steps:
       - name: Checkout destination
         uses: actions/checkout@v4
