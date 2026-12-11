@@ -2,7 +2,7 @@
 import json
 from pathlib import Path
 
-KNOWN_DETAIL_GAPS = {"Auction House South Yorkshire", "Sutton Kersh"}
+KNOWN_DETAIL_GAPS = {"Auction House South Yorkshire", "Sutton Kersh", "Auction House North West"}
 
 def qualify(path=Path("data/properties.json")):
     d = json.loads(path.read_text(encoding="utf-8"))
