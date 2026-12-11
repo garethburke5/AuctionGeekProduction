@@ -6,7 +6,7 @@ on:
     - cron: '17 */4 * * *'
   push:
     branches: [main]
-    paths: ['.github/workflows/auction-sniper-scan.yml']
+    paths: ['.github/workflows/auction-sniper-scan.yml', 'scripts/qualify_recovery_snapshot.py']
 
 permissions:
   contents: write
