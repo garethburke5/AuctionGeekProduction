@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['.github/workflows/production-publication.yml']
+    paths: ['.github/workflows/production-publication.yml', 'board_presentation.py']
   workflow_run:
     workflows: ['Auction Sniper Scan']
     types: [completed]
@@ -62,6 +62,7 @@ jobs:
         run: |
           test -s data/properties.json
           cp data/properties.json verified-runtime/data/properties.json
+          cp board_presentation.py verified-runtime/board_presentation.py
           cd verified-runtime
           python -m scripts.validate_publication
           python -m scripts.check_collection_freshness --max-age-hours 14
