@@ -14,8 +14,9 @@ def withdrawn_row(row):
 
 
 def searchable_catalogue_row(row, *, in_current_catalogue=True, today=None):
-    """Withdrawal changes availability, never the ability to find a captured lot."""
-    return withdrawn_row(row) or (in_current_catalogue and current_board_row(row, today))
+    """Live search excludes unavailable lots; historical records remain accessible."""
+    return (in_current_catalogue and not row.get('archived_listing')
+            and available_row(row, today))
 
 
 def verified_post_auction_available(row, now=None):
@@ -37,14 +38,14 @@ def verified_post_auction_available(row, now=None):
 def current_board_row(row, today=None):
     today = today or date.today()
     status = str(row.get('status') or '').strip().upper().replace('_', ' ')
-    if status in {'ARCHIVED', 'AUCTION ENDED', 'COMPLETED', 'STALE SOURCE'}:
+    if catalogue_status(row) or status in {'ARCHIVED', 'AUCTION ENDED', 'COMPLETED', 'STALE SOURCE'}:
         return False
     if verified_post_auction_available(row):
         return True
     try:
-        return date.fromisoformat(str(row.get('date') or row.get('auction_date') or '')[:10]) >= today
+        return date.fromisoformat(str(row.get('auction_date') or row.get('date') or '')[:10]) >= today
     except ValueError:
-        return True
+        return False
 
 
 def available_row(row, today=None):
