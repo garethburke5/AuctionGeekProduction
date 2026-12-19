@@ -84,9 +84,18 @@ def _catalogue(auction, get=_get):
     for page in range(1, 51):
         path = '/api/search?' + urlencode({'auction_id': auction_id, 'size': 100, 'page': page})
         data = get(path)['data']
-        expected = int(data['total'])
-        rows = data['results']
         pages.append(BASE + path)
+        # An announced sale without a released catalogue returns {"data": []}.
+        # An empty later page is not proof of an empty catalogue.
+        if data == [] and page == 1:
+            return [], 0, pages
+        if not isinstance(data, dict):
+            raise ValueError(f'Unexpected Allsop catalogue response on page {page}')
+        total = int(data['total'])
+        if expected is not None and expected != total:
+            raise ValueError('Allsop catalogue total changed during traversal')
+        expected = total
+        rows = data['results']
         before = len(found)
         for row in rows:
             if row.get('allsop_auctionid') != auction_id:
@@ -146,8 +155,8 @@ def _detail(row, get=_get):
     rent = _number(data.get('current_rent_per_annum')) if re.search(r'current', current_label, re.I) and re.search(r'£\s*[\d,]+', current_text) else None
     description = norm(title + '. Guide Price '+guide_text+'. '+particulars+'. '+current_label+' '+current_text+'. Tenancy schedule: '+schedule_text)
     source_status = str(version.get('allsop_lotstatus') or '').upper()
-    status = source_status or str(row.get('lot_status') or 'UNKNOWN').upper()
-    if status == 'SOLD AFTER':
+    status = source_status or str(row.get('allsop_lotstatus') or row.get('lot_status') or 'UNKNOWN').upper()
+    if status in {'SOLD AFTER', 'SOLD POST'}:
         status = 'SOLD'
     if status in {'AVAILABLE', 'UNSOLD', 'FOR SALE'}:
         status = 'CURRENT'
@@ -200,8 +209,13 @@ def collect():
         auctions = _auction_targets(current, past, today)
         targets = {}
         catalogues = []
+        catalogue_failures = []
         for auction, department in auctions:
-            rows, expected, pages = _catalogue(auction)
+            try:
+                rows, expected, pages = _catalogue(auction)
+            except Exception as exc:
+                catalogue_failures.append({'auction_id':auction['allsop_auctionid'], 'error':str(exc)})
+                continue
             is_commercial_auction = department == 'commercial'
             candidates = [r for r in rows if is_commercial_auction or r.get('is_commercial') or r.get('comm_property_types')]
             catalogues.append({'auction_id':auction['allsop_auctionid'], 'auction_date':_day(auction['allsop_auctiondate']),
@@ -219,14 +233,14 @@ def collect():
                         lots.append(lot)
                 except Exception as exc:
                     failures.append({'url':_url(row), 'error':str(exc)})
-        complete = not failures and bool(catalogues)
+        complete = not failures and not catalogue_failures and bool(catalogues)
         from .catalogue_evidence import inventory_evidence
         reconciliation = {'catalogues':catalogues, 'detail_pages_discovered':len(targets), 'detail_pages_inspected':len(targets)-len(failures),
-                          'commercial_mixed_lots':len(lots), 'complete':complete, 'detail_failures':failures,
+                          'commercial_mixed_lots':len(lots), 'complete':complete, 'detail_failures':failures, 'catalogue_failures':catalogue_failures,
                           'lot_urls':sorted(_url(r) for r in targets.values()), 'retained_statuses':dict(Counter(x.status for x in lots))}
         reconciliation.update(inventory_evidence(lots,complete and len(lots)==len(targets),'Selected forthcoming and last-60-day Allsop catalogues: commercial departments and source-labelled commercial entries; dates listed in catalogue evidence'))
         return SourceResult(SOURCE, 'LIVE' if complete else 'DEGRADED', lots,
-                            f'Allsop: {len(targets)-len(failures)}/{len(targets)} commercial/mixed-use detail records captured across {len(catalogues)} reconciled catalogues; {len(failures)} failures.',
+                            f'Allsop: {len(targets)-len(failures)}/{len(targets)} commercial/mixed-use detail records captured across {len(catalogues)} reconciled catalogues; {len(failures)} detail failures; {len(catalogue_failures)} catalogue failures.',
                             expected_count=len(lots) if complete else None, discovered_count=len(targets), authoritative_snapshot=complete,
                             scope_dates=tuple(sorted({x.auction_date for x in lots})), reconciliation=reconciliation)
     except Exception as exc:
