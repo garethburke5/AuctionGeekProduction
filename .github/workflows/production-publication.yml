@@ -63,7 +63,10 @@ jobs:
           test -s data/properties.json
           cp data/properties.json verified-runtime/data/properties.json
           cp board_presentation.py verified-runtime/board_presentation.py
+          cp scripts/verify_rolling_availability.py verified-runtime/scripts/verify_rolling_availability.py
           cd verified-runtime
+          python -m scripts.check_collection_freshness --max-age-hours 14
+          python -m scripts.verify_rolling_availability
           python -m scripts.validate_publication
           python -m scripts.check_collection_freshness --max-age-hours 14
       - name: Preserve existing account and billing configuration
