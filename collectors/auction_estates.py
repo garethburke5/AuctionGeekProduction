@@ -281,7 +281,7 @@ def _terminal_status_near_title(s):
     # The source puts Sold Prior/Withdrawn on the hero itself, before the h1.
     for flash in s.select('.property-slideshow-container .property-flash'):
         value = norm(flash.get_text(' ', strip=True))
-        for pattern, status in ((r'\bsold\s*prior\b','SOLD PRIOR'),(r'\bwithdrawn\b','WITHDRAWN'),(r'\bpostponed\b','POSTPONED'),(r'^sold$','SOLD')):
+        for pattern, status in ((r'\bsold\s*prior\b','SOLD PRIOR'),(r'\bwithdrawn\b','WITHDRAWN'),(r'\bpostponed\b','POSTPONED'),(r'^sold(?:\s+£[^\n]+|\s+(?:post|after)(?:\s+£[^\n]+)?)?$','SOLD'),(r'^unsold(?:\s+.*)?$','AUCTION ENDED')):
             if re.search(pattern,value,re.I): return status
     h1=s.find("h1")
     if not h1:return None
@@ -318,7 +318,18 @@ def _detail(url,card,auction_date,fetcher=_fetch):
         m=re.search(r"(?:total\s+)?current\s+rent\s+reserved\s+(?:of\s+)?£\s*([\d,]+(?:\.\d+)?)\s*(?:per annum|pa|p\.a\.)",combined,re.I)
         if m:rent=float(m.group(1).replace(",",""))
     lp_url,lp_status=legal_pack(s,url)
-    lot=Lot(source=SOURCE,url=url,address=address,auction_date=auction_date,image_url=_image(s,url),image_is_primary=True,image_source_url=url,guide_price=guide,annual_rent=rent,tenure=parse_tenure(text),vat_status=parse_vat(text),legal_pack_status=lp_status,legal_pack_url=lp_url,property_type=_classified_property_type(ptype,text),description=text,status=terminal or "CURRENT")
+    # The all-properties listing includes previous sales; use the exact lot's date.
+    match=re.search(r"\bPart of the\s+(\d{1,2}(?:st|nd|rd|th)?\s+[A-Za-z]+\s+20\d{2})\s+auction\b",text,re.I)
+    specific_date=_auction_date(match.group(1)) if match else None
+    pack_date=parse_qs(urlparse(lp_url or '').query).get('auctiondate',[''])[0]
+    if re.fullmatch(r'\d{8}',pack_date):
+        legal_date=date(int(pack_date[:4]),int(pack_date[4:6]),int(pack_date[6:])).isoformat()
+        if specific_date and legal_date!=specific_date:
+            raise ValueError('Auction Estates lot date differs from legal pack date')
+        specific_date=legal_date
+    if not specific_date:
+        raise ValueError('Auction Estates exact-lot auction date missing')
+    lot=Lot(source=SOURCE,url=url,address=address,auction_date=specific_date,image_url=_image(s,url),image_is_primary=True,image_source_url=url,guide_price=guide,annual_rent=rent,tenure=parse_tenure(text),vat_status=parse_vat(text),legal_pack_status=lp_status,legal_pack_url=lp_url,property_type=_classified_property_type(ptype,text),description=text,status=terminal or "CURRENT")
     legal_lot=parse_qs(urlparse(lp_url or '').query).get('lotnumber',[''])[0]
     if re.fullmatch(r'\d+[A-Z]?',legal_lot,re.I):lot.lot_number='Lot '+legal_lot.upper()
     lot.area_sqft,lot.area_sqm,lot.site_area_acres=_area(text)
@@ -368,7 +379,7 @@ def collect():
         if auction_date<date.today().isoformat():return SourceResult(SOURCE,"FAILED",[],f"Auction Estates advertised next auction {auction_date} is already past.")
         all_links=_lot_links(_fetch(LOTS))
         if not all_links:return SourceResult(SOURCE,"CATALOGUE PENDING",[],f"Next auction {auction_date} is published but currently has no lot pages.",scope_dates=(auction_date,))
-        lots=[];failures=terminal=0;terminal_statuses={"SOLD PRIOR","WITHDRAWN","POSTPONED"}
+        lots=[];failures=terminal=0;terminal_statuses={"SOLD","SOLD PRIOR","WITHDRAWN","POSTPONED","AUCTION ENDED"}
         for href,card in all_links.items():
             try:
                 lot=_detail(href,card,auction_date)
@@ -376,8 +387,8 @@ def collect():
                     lots.append(lot);terminal+=int(lot.status in terminal_statuses)
             except Exception as exc:
                 failures+=1;print("AUCTION_ESTATES_DETAIL_FAIL",href,repr(exc))
-        status="LIVE" if failures==0 else "DEGRADED";live_count=sum(1 for x in lots if x.status not in terminal_statuses)
-        return SourceResult(SOURCE,status,lots,f"Current Auction Estates {auction_date} catalogue: {len(all_links)} total lot pages inspected; {live_count} live commercial/mixed-use lots; {terminal} sold-prior/withdrawn/postponed lots preserved for archive; {failures} detail failures.",expected_count=(len(lots) if status=="LIVE" else None),discovered_count=len(all_links),authoritative_snapshot=bool(status=="LIVE"),scope_dates=(auction_date,),reconciliation={
+        status="LIVE" if failures==0 else "DEGRADED";live_count=sum(1 for x in lots if x.status not in terminal_statuses and x.auction_date>=date.today().isoformat())
+        return SourceResult(SOURCE,status,lots,f"Auction Estates catalogue (next announced sale {auction_date}): {len(all_links)} total lot pages inspected; {live_count} live commercial/mixed-use lots; {terminal} terminal lots preserved for archive; {failures} detail failures.",expected_count=(len(lots) if status=="LIVE" else None),discovered_count=len(all_links),authoritative_snapshot=bool(status=="LIVE"),scope_dates=tuple(sorted({x.auction_date for x in lots})),reconciliation={
             "current_catalogue_detected":True,"source_lot_count":len(all_links),"lots_discovered":len(all_links),
             "lots_parsed":len(all_links)-failures,"detail_failures":failures,
             "commercial_mixed_candidates":len(lots),"mixed_use_candidates":sum(x.property_type=="Mixed Use" for x in lots),
