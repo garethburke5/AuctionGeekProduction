@@ -5,6 +5,7 @@ not property identities. The commercial, hotel, garage and land categories are
 traversed completely; this is not a claim to have inspected residential categories.
 """
 from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timezone
 import re
 import threading
 from urllib.parse import urljoin, urlsplit, urlunsplit
@@ -124,6 +125,7 @@ def parse_detail(soup, url):
     lot = Lot('iamsold',canonical(url),norm(address.get_text(' ',strip=True)),
         guide_price=guide,guide_price_upper=upper,guide_price_text=price_text if guide else None,
         description=description,property_type=kind,status=status,
+        source_availability=raw_status.upper(),availability_checked_at=datetime.now(timezone.utc).isoformat(),
         annual_rent=parse_rent(description),tenure=parse_tenure(tenure.text if tenure else description),
         vat_status=parse_vat(description),image_url=hero.get('content') if hero else None,
         image_is_primary=bool(hero and hero.get('content')),image_source_url=canonical(url))
